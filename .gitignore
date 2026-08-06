@@ -1,0 +1,10 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor / tooling
+.claude/
+.vscode/
+
+# Nepoužité zdrojové fotky (nejsou součástí webu)
+IMG_*.jpg

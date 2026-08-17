@@ -5,6 +5,7 @@
 const DATA = {
   // --- Personal Info ---
   name: "Filip Dusil",
+  photo: "images/filip-dusil.jpg", // portrét do sekce "Kdo jsem" (9:16)
   subtitle: {
     cs: "Business Development & Marketing Strategies",
     en: "Business Development & Marketing Strategies",
@@ -42,12 +43,12 @@ const DATA = {
   contact: {
     phone: "+420 702 542 677",
     email: "filip.dusil.office@gmail.com",
-    calendlyUrl: "https://calendly.com/filipdusil/15min",
+    calendlyUrl: "https://calendly.com/filip-dusil-office/30min",
     socials: [
-      { name: "LinkedIn", url: "https://linkedin.com/in/filipdusil", icon: "linkedin" },
-      { name: "Facebook", url: "https://facebook.com/filipdusil", icon: "facebook" },
-      { name: "Instagram", url: "https://instagram.com/filipdusil", icon: "instagram" },
-      { name: "TikTok", url: "https://tiktok.com/@filipdusil", icon: "tiktok" },
+      { name: "LinkedIn", url: "https://www.linkedin.com/in/filip-dusil-18099133b/", icon: "linkedin" },
+      { name: "Facebook", url: "https://www.facebook.com/filip.dusil.3", icon: "facebook" },
+      { name: "Instagram", url: "https://www.instagram.com/_.phillip._d/", icon: "instagram" },
+      { name: "TikTok", url: "https://www.tiktok.com/@phillip_dusil", icon: "tiktok" },
     ],
   },
 
@@ -123,7 +124,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       title: { cs: "Technik IT", en: "IT Technician" },
       company: "I&C Energo a.s.",
       type: { cs: "Na částečný úvazek", en: "Part-time" },
-      period: { cs: "leden 2023 – srpen 2025", en: "January 2023 – August 2025" },
+      start: "2023-01", end: "2024-09",
       location: { cs: "Třebíč · Hybridně", en: "Třebíč · Hybrid" },
       description: {
         cs: "Práce během studia na projektu pro společnost ČEZ. Manipulace s databázemi, tvorba složkových struktur, digitalizace výkresů, tvorba DWG výkresů a programování. V této firmě jsem se především naučil analyticky myslet a pracovat s daty.",
@@ -134,7 +135,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       title: { cs: "Design and Graphic Developer", en: "Design and Graphic Developer" },
       company: "Accord Skylt & Reklam AB",
       type: { cs: "Stáž", en: "Internship" },
-      period: { cs: "červenec 2023 – srpen 2023", en: "July 2023 – August 2023" },
+      start: "2023-07", end: "2023-08",
       location: { cs: "Švédsko · Na místě", en: "Sweden · On-site" },
       description: {
         cs: "Vývoj grafiky a designu. Práce s Photoshopem, tvorba a tisk log a designů pro různé projekty, editace a vylepšování vizuálního obsahu. Stáž ve Švédsku mi už v mladém věku dala praxi z anglicky mluvící firmy – procvičil jsem si aktivní angličtinu a získal nadhled, jak funguje pracovní prostředí v jiné zemi.",
@@ -145,7 +146,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       title: { cs: "Programátor junior", en: "Junior Developer" },
       company: "Industrial Engineering Group s.r.o.",
       type: { cs: "Brigádně", en: "Part-time job" },
-      period: { cs: "červen 2024 – září 2024", en: "June 2024 – September 2024" },
+      start: "2024-09", end: "2024-11",
       location: { cs: "Třebíč · Na místě", en: "Třebíč · On-site" },
       description: {
         cs: "Začínal jsem brigádně jako programátor na vývoji mobilní aplikace v jazyce Java pro velký retailový řetězec Belitex. Díky mé proaktivitě, kdy jsem samostatně vyhledával obchodní příležitosti, mi bylo nabídnuto působit ve firmě jako obchodní manažer.",
@@ -156,7 +157,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       title: { cs: "Obchodní manažer", en: "Sales Manager" },
       company: "Industrial Engineering Group s.r.o.",
       type: { cs: "Na smlouvu", en: "Contract" },
-      period: { cs: "září 2024 – březen 2025", en: "September 2024 – March 2025" },
+      start: "2024-11", end: "2025-03",
       location: { cs: "Třebíč, Brno · Na místě", en: "Třebíč, Brno · On-site" },
       description: {
         cs: "Dostal jsem nelehký úkol – byl jsem rovnou hozen do vody a musel se naučit plavat. S menší databází kontaktů jsem samostatně navolával nové klienty pomocí cold callingu, přestože jsem s obchodem teprve začínal. Řešil jsem zajímavé dotační projekty v hodnotě až desítek milionů korun a už v mladém věku jsem se nebál jednat s CEO a jednateli firem, kteří byli dvakrát starší než já. Následně mi byla do kompetencí svěřena i projektová část.",
@@ -167,7 +168,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       title: { cs: "Obchodní a projektový manažer", en: "Business & Project Manager" },
       company: "Industrial Engineering Group s.r.o.",
       type: { cs: "Na smlouvu", en: "Contract" },
-      period: { cs: "březen 2025 – srpen 2025", en: "March 2025 – August 2025" },
+      start: "2025-03", end: "2025-08",
       location: { cs: "Třebíč, Brno · Na místě", en: "Třebíč, Brno · On-site" },
       description: {
         cs: "Vyhledávání nových klientů, plánování a realizace obchodních schůzek. Hluboké porozumění projektům v oblasti strojírenství, automatizace, digitalizace a IoT. Samostatně jsem vyhledával zahraniční partnery, dále s nimi komunikoval a vyjednával o cenách. Staral jsem se o to, aby menší projekty napříč celou Evropou i na Blízkém východě vůbec mohly proběhnout, včetně organizace instalací IoT zařízení. Byl jsem přitom ve velmi startupovém prostředí rychle rostoucí firmy, kde se každý měsíc něco měnilo. Zároveň jsem byl u zrodu startupu Buylo – dnes už česko-americké firmy, do které zainvestoval Google a která výrazně mění podobu retailového trhu, jak ho známe dnes.",
@@ -176,13 +177,13 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
     },
     {
       title: {
-        cs: "Spoluzakladatel – strategický marketing & business development",
-        en: "Co-founder – Strategic Marketing & Business Development",
+        cs: "CSO – strategický marketing & business development",
+        en: "CSO – Strategic Marketing & Business Development",
       },
       company: "Cosmoframe",
       companyUrl: "https://www.cosmoframe.com",
       type: { cs: "Na plný úvazek", en: "Full-time" },
-      period: { cs: "srpen 2025 – současnost", en: "August 2025 – Present" },
+      start: "2025-08", end: null,
       location: { cs: "Brno · Hybridně", en: "Brno · Hybrid" },
       description: {
         cs: "V srpnu 2025 jsem se rozhodl položit se do podnikání naplno a společně s kolegy jsme založili studio Cosmoframe. Osobně zastávám největší roli ve strategickém marketingu a business developmentu. Cosmoframe se věnuje kreativnější části tvorby – brand designu a budování značkové identity, kreativě a video editingu.",
@@ -194,7 +195,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       company: "Roosteo",
       companyUrl: "https://www.roosteo.cz",
       type: { cs: "Na plný úvazek", en: "Full-time" },
-      period: { cs: "prosinec 2025 – současnost", en: "December 2025 – Present" },
+      start: "2025-12", end: null,
       location: { cs: "Brno · Hybridně", en: "Brno · Hybrid" },
       description: {
         cs: "V prosinci 2025 jsem založil své druhé studio – Roosteo, které se na rozdíl od kreativního Cosmoframe zaměřuje čistě na výkon. Jako CEO aktivně a samostatně jednám s malými a středně velkými firmami a sám si získávám zakázky. Větší projekty deleguji na tým – celkově spolupracuji s více než 5 lidmi. Řeším celý obchodní i projektový cyklus: od cold callingu přes prezentace, jednání a closing klienta, přes vývoj a vedení projektů až po finální předání, obhájení odvedené práce, udržování vztahů a follow-upy. To vše mě naučilo tvrdou realitu businessu.",
@@ -265,6 +266,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "LOEWE",
       initials: "LO",
       year: 2025,
+      date: "2025-04", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -282,6 +284,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Dior culture",
       initials: "DC",
       year: 2025,
+      date: "2025-05", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -299,6 +302,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Bellitex",
       initials: "BE",
       year: 2025,
+      date: "2025-02", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -316,6 +320,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Scotland IoT",
       initials: "SI",
       year: 2025,
+      date: "2025-06", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -333,6 +338,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Portugal IoT",
       initials: "PI",
       year: 2025,
+      date: "2025-07", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -350,6 +356,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Iwau - hra reality",
       initials: "IW",
       year: 2026,
+      date: "2026-01", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -367,6 +374,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "House 4 Life",
       initials: "HL",
       year: 2026,
+      date: "2026-02", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -384,6 +392,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "P2J - motor-sport",
       initials: "PJ",
       year: 2026,
+      date: "2026-04", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: true,
       hasWeb: false,
       webUrl: "",
@@ -401,6 +410,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Nano-fusion",
       initials: "NF",
       year: 2026,
+      date: "2026-03", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
       hasWeb: false,
       webUrl: "",
@@ -418,6 +428,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       name: "Clean & Play",
       initials: "CP",
       year: 2026,
+      date: "2026-06", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: true,
       hasWeb: false,
       webUrl: "",
@@ -432,11 +443,66 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       },
     },
     {
+      name: "AquaCare",
+      initials: "AC",
+      year: 2026,
+      date: "2026-08", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
+      isActive: true,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["Branding", "Video produkce", "Social Media"],
+        en: ["Branding", "Video Production", "Social Media"],
+      },
+      // Structured case study – rendered as blocks in the detail modal
+      sections: {
+        cs: [
+          {
+            heading: "Cíl projektu",
+            body: "AquaCare jsme nezačali stavět na výkonu, ale na značce. Cílem je vybudovat nejsilnější brand v oboru moderní cestou — přes obsah, který si lidé zapamatují, ne přes výkonnostní kampaně.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Kreativní koncept a scénáře jednotlivých videí",
+              "Plánování natáčecích dnů a režie na place",
+              "Střih, postprodukce a finální zpracování",
+              "Správa sociálních sítí a obsahová strategie",
+            ],
+          },
+          {
+            heading: "Očekávaný výsledek",
+            body: "Výrazný růst dosahů a sledovanosti — a především značka, která v konzervativním oboru působí moderně a odlišuje se. Mladé rostoucí firmě stavíme povědomí, o které se dá opřít další růst.",
+          },
+        ],
+        en: [
+          {
+            heading: "Project goal",
+            body: "With AquaCare, we did not start from performance, but from the brand. The goal is to build the strongest brand in the field the modern way — through content people remember, not through performance campaigns.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Creative concept and scripts for individual videos",
+              "Planning shooting days and directing on set",
+              "Editing, post-production, and final delivery",
+              "Social media management and content strategy",
+            ],
+          },
+          {
+            heading: "Expected outcome",
+            body: "A significant rise in reach and following — and above all a brand that feels modern and stands out in a conservative field. We are building awareness for a young, growing company that its further growth can rest on.",
+          },
+        ],
+      },
+    },
+    {
       name: "Next Level Gems",
       initials: "NLG",
       year: 2026,
+      date: "2026-05", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: true,
-      featured: true, // pinned to the first position in the grid
       hasWeb: true,
       webUrl: "https://cosmoframe.com/next-level-gems.html",
       ogImage: "",
@@ -480,6 +546,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         activeClient: "Aktivní klient",
         inactiveClient: "Dokončený projekt",
         year: "Rok realizace",
+        delivered: "Realizace",
         status: "Status",
         visitWeb: "Navštívit web",
         showDetails: "Zobrazit detaily",
@@ -490,7 +557,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         sectionTitleSpan: "",
         sectionBg: "Contact",
         heading: "Líbí se Vám má práce a chcete se dozvědět, jakým způsobem pracuji?",
-        cta: "Pokud ANO – zarezervujte si termín na 15minutovou schůzku, nebo mě kontaktujte přímo.",
+        cta: "Pokud ANO – zarezervujte si termín na 30minutovou schůzku, nebo mě kontaktujte přímo.",
         phone: "Telefon",
         email: "E-mail",
       },
@@ -525,6 +592,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         activeClient: "Active Client",
         inactiveClient: "Completed Project",
         year: "Year of delivery",
+        delivered: "Delivered",
         status: "Status",
         visitWeb: "Visit Website",
         showDetails: "Show Details",
@@ -535,7 +603,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         sectionTitleSpan: "",
         sectionBg: "Contact",
         heading: "Do you like my work and want to learn how I operate?",
-        cta: "If YES – book a 15-minute meeting or contact me directly.",
+        cta: "If YES – book a 30-minute meeting or contact me directly.",
         phone: "Phone",
         email: "Email",
       },

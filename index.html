@@ -71,7 +71,7 @@
         </div>
 
         <div class="about__grid">
-          <div class="about__image-wrapper reveal">
+          <div class="about__image-wrapper reveal" id="aboutImage">
             <div class="about__image-placeholder" aria-label="Filip Dusil photo placeholder">👤</div>
           </div>
           <div class="about__content">
@@ -153,7 +153,8 @@
 
         <div class="contact__calendly reveal">
           <iframe
-            src="https://calendly.com/filipdusil/15min"
+            id="calendlyFrame"
+            src="https://calendly.com/filip-dusil-office/30min"
             title="Calendly – zarezervovat schůzku"
             loading="lazy"
           ></iframe>
@@ -177,7 +178,7 @@
       <button class="modal__close" id="modalClose" aria-label="Zavřít">✕</button>
       <h3 class="modal__title" id="modalTitle"></h3>
       <div class="modal__meta" id="modalMeta"></div>
-      <p class="modal__detail" id="modalDetail"></p>
+      <div class="modal__detail" id="modalDetail"></div>
       <div class="modal__tags" id="modalTags"></div>
     </div>
   </div>

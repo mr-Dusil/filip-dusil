@@ -244,6 +244,63 @@
   // ============================================================
   // TIMELINE
   // ============================================================
+  //
+  // Work periods are stored as start/end ("YYYY-MM", end: null = present).
+  // The label and the duration are both derived from them, so they can never
+  // contradict each other.
+
+  function monthLabel(ym) {
+    const [y, m] = ym.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleDateString(
+      currentLang === "cs" ? "cs-CZ" : "en-US",
+      { month: "long", year: "numeric" }
+    );
+  }
+
+  // Inclusive month count, the same way LinkedIn counts it
+  function monthSpan(start, end) {
+    const [sy, sm] = start.split("-").map(Number);
+    let ey, em;
+    if (end) {
+      [ey, em] = end.split("-").map(Number);
+    } else {
+      const now = new Date();
+      ey = now.getFullYear();
+      em = now.getMonth() + 1;
+    }
+    return (ey - sy) * 12 + (em - sm) + 1;
+  }
+
+  function czPlural(n, one, few, many) {
+    if (n === 1) return `${n} ${one}`;
+    if (n >= 2 && n <= 4) return `${n} ${few}`;
+    return `${n} ${many}`;
+  }
+
+  function durationLabel(start, end) {
+    const total = monthSpan(start, end);
+    if (total <= 0) return "";
+    const years = Math.floor(total / 12);
+    const months = total % 12;
+    const parts = [];
+
+    if (currentLang === "cs") {
+      if (years) parts.push(czPlural(years, "rok", "roky", "let"));
+      if (months) parts.push(czPlural(months, "měsíc", "měsíce", "měsíců"));
+    } else {
+      if (years) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+      if (months) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
+    }
+    return parts.join(" ");
+  }
+
+  function periodLabel(item) {
+    const present = currentLang === "cs" ? "současnost" : "Present";
+    const range = `${monthLabel(item.start)} – ${item.end ? monthLabel(item.end) : present}`;
+    const dur = durationLabel(item.start, item.end);
+    return dur ? `${range} · ${dur}` : range;
+  }
+
   function renderTimeline() {
     const labels = DATA.labels[currentLang].experience;
     const moreLabel = currentLang === "cs" ? "Zobrazit více" : "Show more";
@@ -303,7 +360,7 @@
           return `
         <div class="timeline__item">
           <div class="timeline__dot"></div>
-          <div class="timeline__period">${item.period[currentLang]}</div>
+          <div class="timeline__period">${periodLabel(item)}</div>
           <div class="timeline__title">${item.title[currentLang]}</div>
           <div class="timeline__company">${company} · ${item.type[currentLang]}</div>
           <div class="timeline__meta">${item.location[currentLang]}</div>
@@ -381,12 +438,30 @@
   // in automatically.
   let visibleProjects = [];
 
+  // "2026-08" sorts newest first; a project with only a year lands after the
+  // dated ones from the same year
+  function projectSortKey(p) {
+    if (p.date) return p.date;
+    return p.year ? `${p.year}-00` : "0000-00";
+  }
+
   function sortProjects() {
     return [...DATA.projects].sort((a, b) => {
       if (!!a.featured !== !!b.featured) return a.featured ? -1 : 1;
       if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
-      return (b.year || 0) - (a.year || 0);
+      return projectSortKey(b).localeCompare(projectSortKey(a));
     });
+  }
+
+  // "2026-08" → "srpen 2026" / "August 2026"
+  function formatProjectDate(project) {
+    if (!project.date) return null;
+    const [y, m] = project.date.split("-").map(Number);
+    if (!y || !m) return null;
+    return new Date(y, m - 1, 1).toLocaleDateString(
+      currentLang === "cs" ? "cs-CZ" : "en-US",
+      { month: "long", year: "numeric" }
+    );
   }
 
   // "Clean & Play" → "clean-and-play", so an image dropped into images/ as
@@ -468,12 +543,28 @@
     const labels = DATA.labels[currentLang].portfolio;
 
     modalTitle.textContent = project.name;
-    modalDetail.textContent = project.detail[currentLang];
+
+    // Structured case study (headings + bullets) or a single paragraph
+    if (project.sections) {
+      modalDetail.innerHTML = project.sections[currentLang]
+        .map((s) => {
+          const body = Array.isArray(s.body)
+            ? `<ul class="modal__list">${s.body.map((b) => `<li>${b}</li>`).join("")}</ul>`
+            : `<p>${s.body}</p>`;
+          return `<div class="modal__section"><h4 class="modal__section-title">${s.heading}</h4>${body}</div>`;
+        })
+        .join("");
+    } else {
+      modalDetail.textContent = project.detail[currentLang];
+    }
 
     const statusLabel = project.isActive ? labels.activeClient : labels.inactiveClient;
 
     let metaHtml = `<div class="modal__meta-item"><strong>${labels.status}:</strong> ${statusLabel}</div>`;
-    if (project.year) {
+    const dateText = formatProjectDate(project);
+    if (dateText) {
+      metaHtml += `<div class="modal__meta-item"><strong>${labels.delivered}:</strong> ${dateText}</div>`;
+    } else if (project.year) {
       metaHtml += `<div class="modal__meta-item"><strong>${labels.year}:</strong> ${project.year}</div>`;
     }
     modalMeta.innerHTML = metaHtml;
@@ -527,12 +618,36 @@
   }
 
   // ============================================================
+  // ABOUT PHOTO – falls back to the placeholder when DATA.photo is empty
+  // ============================================================
+  function renderAboutPhoto() {
+    const wrapper = $("#aboutImage");
+    if (!wrapper || !DATA.photo) return;
+
+    const img = document.createElement("img");
+    img.src = DATA.photo;
+    img.alt = DATA.name;
+    // Keep the placeholder if the file is missing
+    img.onerror = () => img.remove();
+    img.onload = () => {
+      const ph = wrapper.querySelector(".about__image-placeholder");
+      if (ph) ph.remove();
+    };
+    wrapper.appendChild(img);
+  }
+
+  // ============================================================
   // CONTACT DETAILS – kept in sync with data.js
   // ============================================================
   function renderContact() {
-    const { phone, email } = DATA.contact;
+    const { phone, email, calendlyUrl } = DATA.contact;
     const phoneEl = $("#contactPhone");
     const emailEl = $("#contactEmail");
+    const calendly = $("#calendlyFrame");
+
+    if (calendly && calendlyUrl && calendly.src !== calendlyUrl) {
+      calendly.src = calendlyUrl;
+    }
 
     if (phoneEl) {
       phoneEl.textContent = phone;
@@ -647,6 +762,8 @@
     .addEventListener("change", () => {
       if (!currentTheme) updateThemeIcon();
     });
+
+  renderAboutPhoto();
 
   // Initial theme
   if (currentTheme) {

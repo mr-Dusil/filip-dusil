@@ -375,7 +375,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       initials: "HL",
       year: 2026,
       date: "2026-02", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
-      isActive: false,
+      isActive: true,
       hasWeb: false,
       webUrl: "",
       ogImage: "",
@@ -495,24 +495,6 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
             body: "A significant rise in reach and following — and above all a brand that feels modern and stands out in a conservative field. We are building awareness for a young, growing company that its further growth can rest on.",
           },
         ],
-      },
-    },
-    {
-      name: "Next Level Gems",
-      initials: "NLG",
-      year: 2026,
-      date: "2026-05", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
-      isActive: true,
-      hasWeb: true,
-      webUrl: "https://cosmoframe.com/next-level-gems.html",
-      ogImage: "",
-      tags: {
-        cs: ["Marketing", "PPC", "UX/UI"],
-        en: ["Marketing", "PPC", "UX/UI"],
-      },
-      detail: {
-        cs: "Oslovil nás ambiciózní startup zaměřený na zpracování a mezinárodní prodej drahých kamenů, včetně diamantů, s cílem akcelerovat stagnující prodeje. V rámci strategické transformace jsme kompletně přestavěli jejich původní webovou prezentaci na vysoce konverzní e-shop s důrazem na prémiové UX/UI, který nyní funguje jako výkonný prodejní nástroj. Souběžně jsme převzali komunikaci na sociálních sítích, kde jsme hned v prvních měsících dosáhli statisícových organických dosahů a začali systematicky budovat komunitu v tomto úzce specializovaném B2C i B2B segmentu. Díky efektivní synergii organického marketingu a výkonnostních PPC kampaní se nám podařilo vytvořit plně škálovatelný systém. Ten nejen posiluje prestiž značky na trhu, ale především kontinuálně generuje bonitní poptávky a reálné prodeje.",
-        en: "An ambitious startup focused on processing and internationally selling precious stones, including diamonds, approached us with the goal of accelerating stagnating sales. As part of a strategic transformation, we completely rebuilt their original website into a high-converting e-shop with an emphasis on premium UX/UI, which now works as a powerful sales tool. In parallel, we took over their social media communication, where in the very first months we reached organic reach in the hundreds of thousands and began systematically building a community in this narrowly specialized B2C and B2B segment. Thanks to the effective synergy of organic marketing and performance PPC campaigns, we managed to build a fully scalable system. It not only strengthens the brand's prestige on the market but, above all, continuously generates high-quality leads and real sales.",
       },
     },
   ],

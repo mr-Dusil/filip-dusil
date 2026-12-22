@@ -32,6 +32,14 @@
   const modalMeta = $("#modalMeta");
   const modalDetail = $("#modalDetail");
   const modalTags = $("#modalTags");
+  const modalMedia = $("#modalMedia");
+  const modalEyebrow = $("#modalEyebrow");
+  const modalHighlight = $("#modalHighlight");
+  const modalLinks = $("#modalLinks");
+  const portfolioFilters = $("#portfolioFilters");
+  const pillarsIntro = $("#pillarsIntro");
+  const pillarsGrid = $("#pillarsGrid");
+  const portfolioMore = $("#portfolioMore");
   const contactSocials = null; // removed from HTML
   const footerSocials = $("#footerSocials");
 
@@ -46,13 +54,23 @@
         (stat) => `
       <div class="hero-stat">
         <div class="hero-stat__number">
-          <span class="hero-stat__value" data-target="${stat.value}">${statsAnimated ? stat.value : 0}</span><span class="hero-stat__suffix">${stat.suffix}</span>
+          <span class="hero-stat__value" data-target="${stat.value}">${formatStat(statsAnimated ? stat.value : 0, stat.value)}</span><span class="hero-stat__suffix">${stat.suffix}</span>
         </div>
         <div class="hero-stat__label">${stat.label[currentLang]}</div>
       </div>
     `
       )
       .join("");
+  }
+
+  // Formats a stat with as many decimals as its target has: 3.5 → "3,5" (cs) / "3.5" (en)
+  function formatStat(value, target) {
+    const decimals = (String(target).split(".")[1] || "").length;
+    return Number(value).toLocaleString(currentLang === "cs" ? "cs-CZ" : "en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: false,
+    });
   }
 
   // Ease-out exponential for satisfying count-up
@@ -76,8 +94,8 @@
       const eased = easeOutExpo(progress);
 
       valueEls.forEach((el) => {
-        const target = parseInt(el.dataset.target, 10);
-        el.textContent = Math.round(eased * target);
+        const target = parseFloat(el.dataset.target);
+        el.textContent = formatStat(eased * target, target);
       });
 
       if (progress < 1) requestAnimationFrame(tick);
@@ -96,6 +114,16 @@
   const aboutProgress = $("#aboutProgress");
   const aboutProgressBar = $("#aboutProgressBar");
 
+  // Line icons for the focus cards (data.js names them: icon: "target")
+  const FOCUS_ICONS = {
+    building: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>`,
+    code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg>`,
+    target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+    handshake: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>`,
+    chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`,
+    globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  };
+
   function renderFocusCards() {
     const cards = DATA.focusAreas[currentLang];
     focusCardsContainer.innerHTML = cards
@@ -103,7 +131,7 @@
         (card, i) => `
       <div class="focus-card" data-card-index="${i}">
         <div class="focus-card__header">
-          <div class="focus-card__icon">${card.icon}</div>
+          <div class="focus-card__icon">${FOCUS_ICONS[card.icon] || card.icon}</div>
           <div class="focus-card__title">${card.title}</div>
         </div>
         <div class="focus-card__body">
@@ -447,7 +475,10 @@
 
   function sortProjects() {
     return [...DATA.projects].sort((a, b) => {
-      if (!!a.featured !== !!b.featured) return a.featured ? -1 : 1;
+      // featured: 1, 2, 3 … pins projects to the front in that order
+      const fa = a.featured ? Number(a.featured) : Infinity;
+      const fb = b.featured ? Number(b.featured) : Infinity;
+      if (fa !== fb) return fa < fb ? -1 : 1;
       if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
       return projectSortKey(b).localeCompare(projectSortKey(a));
     });
@@ -476,60 +507,184 @@
       .replace(/^-|-$/g, "");
   }
 
+  // Picks the current language from a { cs, en } object; plain values pass through
+  function tr(value) {
+    return value && typeof value === "object" && !Array.isArray(value)
+      ? value[currentLang]
+      : value;
+  }
+
+  // Image source: explicit ogImage wins, otherwise images/<slug>.jpg
+  function projectImage(project) {
+    return project.ogImage || `images/${projectSlug(project.name)}.jpg`;
+  }
+
+  // Link to the project's case study on cosmoframe.com in the current language
+  function cosmoframeUrl(project) {
+    if (!project.cosmoframe) return null;
+    return currentLang === "cs"
+      ? `https://cosmoframe.com/cz/work/${project.cosmoframe}`
+      : `https://cosmoframe.com/work/${project.cosmoframe}`;
+  }
+
+  // Filter + "show all" state. Only the first rows are shown at first so the
+  // section stays short; the button reveals the rest.
+  const PORTFOLIO_INITIAL = 9;
+  let activeFilter = "all";
+  let showAllProjects = false;
+
+  const ARROW_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  const EXTERNAL_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+
+  function renderPortfolioFilters() {
+    const labels = DATA.labels[currentLang].portfolio;
+    const all = DATA.projects;
+    portfolioFilters.setAttribute("aria-label", labels.filterLabel);
+    portfolioFilters.innerHTML = Object.entries(labels.filters)
+      .map(([key, label]) => {
+        const count =
+          key === "all"
+            ? all.length
+            : all.filter((p) => (p.category || []).includes(key)).length;
+        if (!count) return "";
+        const pressed = key === activeFilter;
+        return `<button type="button" class="filter-chip${pressed ? " is-active" : ""}" data-filter="${key}" aria-pressed="${pressed}">${label}<span class="filter-chip__count">${count}</span></button>`;
+      })
+      .join("");
+
+    portfolioFilters.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.filter === activeFilter) return;
+        activeFilter = btn.dataset.filter;
+        showAllProjects = false;
+        renderPortfolio();
+      });
+    });
+  }
+
+  // ============================================================
+  // PILLARS – three building blocks; each links to matching projects
+  // ============================================================
+  const PILLAR_ICONS = [
+    // conversion: cursor clicking
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1M5.1 8 2.2 7.2M14 4.1 12 6.2M6.2 12l-2.1 2"/></svg>`,
+    // traffic: trending arrow
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>`,
+    // brand: star / badge
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>`,
+  ];
+
+  function renderPillars() {
+    const data = DATA.pillars && DATA.pillars[currentLang];
+    if (!data || !pillarsGrid) return;
+    const labels = DATA.labels[currentLang].pillars;
+    pillarsIntro.textContent = data.intro;
+    pillarsGrid.innerHTML = data.items
+      .map(
+        (p, i) => `
+        <article class="pillar-card reveal">
+          <div class="pillar-card__top">
+            <span class="pillar-card__icon">${PILLAR_ICONS[i] || ""}</span>
+            <span class="pillar-card__num">0${i + 1}</span>
+          </div>
+          <h3 class="pillar-card__title">${p.title}</h3>
+          <p class="pillar-card__body">${p.body}</p>
+          <ul class="pillar-card__points">${p.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+          ${p.filter ? `<a href="#portfolio" class="pillar-card__link" data-pillar-filter="${p.filter}">${labels.examples}${ARROW_ICON}</a>` : ""}
+        </article>`
+      )
+      .join("");
+
+    pillarsGrid.querySelectorAll("[data-pillar-filter]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        activeFilter = a.dataset.pillarFilter;
+        showAllProjects = false;
+        renderPortfolio();
+        $("#portfolio").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
   function renderPortfolio() {
     const labels = DATA.labels[currentLang].portfolio;
-    visibleProjects = sortProjects();
+    renderPortfolioFilters();
 
-    portfolioGrid.innerHTML = visibleProjects
+    const filtered = sortProjects().filter(
+      (p) => activeFilter === "all" || (p.category || []).includes(activeFilter)
+    );
+    visibleProjects = filtered;
+    const shown = showAllProjects ? filtered : filtered.slice(0, PORTFOLIO_INITIAL);
+
+    portfolioGrid.innerHTML = shown
       .map((project, idx) => {
         const statusClass = project.isActive ? "active" : "inactive";
-        const statusLabel = project.isActive
-          ? labels.activeClient
-          : labels.inactiveClient;
-        const statusText = project.year
-          ? `${statusLabel} (${project.year})`
-          : statusLabel;
+        const statusLabel = tr(project.status) ||
+          (project.isActive ? labels.activeClient : labels.inactiveClient);
         const initials =
           project.initials || project.name.split(" ").map((w) => w[0]).join("");
         const tags = (project.tags[currentLang] || [])
           .map((t) => `<span class="project-card__tag">${t}</span>`)
           .join("");
-        const webBtn = project.hasWeb
-          ? `<a href="${project.webUrl}" target="_blank" rel="noopener" class="btn btn--link">${labels.visitWeb} →</a>`
-          : "";
-        // Image source: explicit ogImage wins, otherwise images/<slug>.jpg.
+        const client = tr(project.client);
+        const highlight = tr(project.highlight);
+        const role = tr(project.role);
+
         // The image lies on top of the initials; if the file is missing it
         // removes itself and the initials show through.
-        const imgSrc = project.ogImage || `images/${projectSlug(project.name)}.jpg`;
-        const preview = `
-            <span class="project-card__preview-placeholder">${initials}</span>
-            <img src="${imgSrc}" alt="${project.name}" loading="lazy" onerror="this.remove()">`;
-
         return `
-        <div class="project-card" data-card-idx="${idx}">
+        <article class="project-card${project.featured ? " project-card--featured" : ""}" data-card-idx="${idx}" data-project="${idx}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${project.name} – ${labels.showDetails}">
           <div class="project-card__preview">
-            ${preview}
-            <span class="project-card__status project-card__status--${statusClass}">${statusText}</span>
+            <span class="project-card__preview-placeholder">${initials}</span>
+            <img src="${projectImage(project)}" alt="" loading="lazy" onerror="this.remove()">
+            <span class="project-card__status project-card__status--${statusClass}"><span class="project-card__status-dot"></span>${statusLabel}</span>
+            ${highlight ? `<span class="project-card__highlight">${highlight}</span>` : ""}
           </div>
           <div class="project-card__body">
-            <div class="project-card__name">${project.name}</div>
-            <div class="project-card__tags">${tags}</div>
-            <div class="project-card__actions">
-              <button class="btn btn--primary" data-project="${idx}">${labels.showDetails}</button>
-              ${webBtn}
+            <div class="project-card__meta">
+              ${client ? `<span class="project-card__client">${client}</span>` : "<span></span>"}
+              ${project.year ? `<span class="project-card__year">${project.year}</span>` : ""}
             </div>
+            <h3 class="project-card__name">${project.name}</h3>
+            ${role ? `<p class="project-card__role"><span>${labels.myRole}</span>${role}</p>` : ""}
+            <div class="project-card__tags">${tags}</div>
+            <span class="project-card__cta">${labels.showDetails}${ARROW_ICON}</span>
           </div>
-        </div>
+        </article>
       `;
       })
       .join("");
 
-    // Bind detail buttons
-    portfolioGrid.querySelectorAll("[data-project]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openProjectModal(parseInt(btn.dataset.project, 10));
+    // Whole card opens the detail – by click, Enter or Space
+    portfolioGrid.querySelectorAll("[data-project]").forEach((card) => {
+      const open = () => openProjectModal(parseInt(card.dataset.project, 10), card);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
       });
     });
+
+    // "Show all projects" / "Show fewer"
+    if (filtered.length > PORTFOLIO_INITIAL) {
+      portfolioMore.innerHTML = `<button type="button" class="btn btn--outline portfolio__more-btn" aria-expanded="${showAllProjects}">${
+        showAllProjects
+          ? labels.showLess
+          : `${labels.showMore} (${filtered.length})`
+      }</button>`;
+      portfolioMore.querySelector("button").addEventListener("click", () => {
+        const collapsing = showAllProjects;
+        showAllProjects = !showAllProjects;
+        renderPortfolio();
+        if (collapsing) {
+          $("#portfolio").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    } else {
+      portfolioMore.innerHTML = "";
+    }
 
     observeElements();
   }
@@ -537,12 +692,23 @@
   // ============================================================
   // PROJECT MODAL
   // ============================================================
-  function openProjectModal(index) {
+  let modalReturnFocus = null;
+
+  function openProjectModal(index, returnFocusEl) {
     // index refers to the sorted grid, not the raw data order
     const project = visibleProjects[index];
     const labels = DATA.labels[currentLang].portfolio;
+    modalReturnFocus = returnFocusEl || null;
 
+    modalMedia.innerHTML = `<img src="${projectImage(project)}" alt="" onerror="this.parentElement.classList.add('is-empty'); this.remove()">`;
+    modalMedia.classList.remove("is-empty");
+    modalEyebrow.textContent = tr(project.client) || "";
     modalTitle.textContent = project.name;
+    const highlight = tr(project.highlight);
+    modalHighlight.innerHTML = highlight
+      ? `<span class="modal__highlight-label">${labels.keyPoint}</span><span class="modal__highlight-value">${highlight}</span>`
+      : "";
+    modalHighlight.hidden = !highlight;
 
     // Structured case study (headings + bullets) or a single paragraph
     if (project.sections) {
@@ -558,7 +724,7 @@
       modalDetail.textContent = project.detail[currentLang];
     }
 
-    const statusLabel = project.isActive ? labels.activeClient : labels.inactiveClient;
+    const statusLabel = tr(project.status) || (project.isActive ? labels.activeClient : labels.inactiveClient);
 
     let metaHtml = `<div class="modal__meta-item"><strong>${labels.status}:</strong> ${statusLabel}</div>`;
     const dateText = formatProjectDate(project);
@@ -573,6 +739,18 @@
       .map((t) => `<span class="project-card__tag">${t}</span>`)
       .join("");
 
+    const links = [];
+    if (project.hasWeb && project.webUrl) {
+      links.push(`<a href="${project.webUrl}" target="_blank" rel="noopener" class="btn btn--primary">${labels.visitWeb}${EXTERNAL_ICON}</a>`);
+    }
+    const caseUrl = cosmoframeUrl(project);
+    if (caseUrl) {
+      links.push(`<a href="${caseUrl}" target="_blank" rel="noopener" class="btn btn--outline">${labels.caseStudy}${EXTERNAL_ICON}</a>`);
+    }
+    modalLinks.innerHTML = links.join("");
+    modalLinks.hidden = !links.length;
+
+    modal.scrollTop = 0;
     modalBackdrop.classList.add("open");
     modalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -583,6 +761,10 @@
     modalBackdrop.classList.remove("open");
     modalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (modalReturnFocus) {
+      modalReturnFocus.focus({ preventScroll: true });
+      modalReturnFocus = null;
+    }
   }
 
   modalClose.addEventListener("click", closeModal);
@@ -657,6 +839,51 @@
       emailEl.textContent = email;
       emailEl.href = `mailto:${email}`;
     }
+
+    // Every call / email button on the page (hero, CTA band, mobile bar)
+    $$('[data-contact="phone"]').forEach((a) => (a.href = `tel:${phone.replace(/\s/g, "")}`));
+    $$('[data-contact="email"]').forEach((a) => (a.href = `mailto:${email}`));
+    $$('[data-contact-text="phone"]').forEach((el) => (el.textContent = phone));
+  }
+
+  // ============================================================
+  // TESTIMONIALS – the section stays hidden until data.js has quotes
+  // ============================================================
+  function renderTestimonials() {
+    const section = $("#testimonials");
+    const grid = $("#testimonialsGrid");
+    const list = DATA.testimonials || [];
+    if (!section || !grid) return;
+    section.hidden = list.length === 0;
+    if (!list.length) return;
+
+    const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
+    grid.innerHTML = list
+      .map(
+        (t) => `
+      <figure class="testimonial reveal">
+        <svg class="testimonial__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8C5.6 8 3 11.4 3 16v8h9v-9H7c0-3 1.3-4.7 4-5zm16 0c-4.4 0-7 3.4-7 8v8h9v-9h-5c0-3 1.3-4.7 4-5z" fill="currentColor"/></svg>
+        <blockquote class="testimonial__quote">${tr(t.quote)}</blockquote>
+        <figcaption class="testimonial__author">
+          ${t.photo ? `<img class="testimonial__photo" src="${t.photo}" alt="" loading="lazy">` : `<span class="testimonial__photo testimonial__photo--initials">${initials(t.name)}</span>`}
+          <span>
+            <strong class="testimonial__name">${t.name}</strong>
+            <span class="testimonial__role">${tr(t.role) || ""}${t.project ? ` · ${t.project}` : ""}</span>
+          </span>
+        </figcaption>
+      </figure>`
+      )
+      .join("");
+  }
+
+  // ============================================================
+  // CLIENTS STRIP – the list is rendered twice so the CSS loop is seamless
+  // ============================================================
+  function renderClients() {
+    const track = $("#clientsTrack");
+    if (!track || !DATA.clients) return;
+    const items = DATA.clients.map((name) => `<li class="clients__item">${name}</li>`).join("");
+    track.innerHTML = items + items.replace(/<li /g, "<li aria-hidden=\"true\" ");
   }
 
   // ============================================================
@@ -699,11 +926,14 @@
     // Render social links and contact details
     renderSocials();
     renderContact();
+    renderClients();
+    renderTestimonials();
 
     // Re-render dynamic content
     renderHeroStats();
     renderFocusCards();
     renderTimeline();
+    renderPillars();
     renderPortfolio();
   }
 
@@ -785,7 +1015,7 @@
   scrollObserver.observe($("#hero"));
 
   // Active nav link
-  const sections = ["hero", "about", "experience", "portfolio", "contact"];
+  const sections = ["hero", "about", "experience", "pillars", "portfolio", "contact"];
   const sectionEls = sections.map((id) => document.getElementById(id));
 
   const activeLinkObserver = new IntersectionObserver(
@@ -836,6 +1066,15 @@
   );
   backToTopObserver.observe($("#hero"));
 
+  // Mobile contact bar: hidden while the contact section itself is on screen
+  const mobileCta = $("#mobileCta");
+  if (mobileCta) {
+    new IntersectionObserver(
+      ([entry]) => mobileCta.classList.toggle("is-hidden", entry.isIntersecting),
+      { threshold: 0.15 }
+    ).observe($("#contact"));
+  }
+
   backToTop.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -860,30 +1099,22 @@
 
     revealEls.forEach((el) => revealObserver.observe(el));
 
-    // Portfolio cards – reveal row by row (3 per row)
+    // Portfolio cards – cards that enter the viewport together fade in with a
+    // small stagger. The delay is cleared afterwards so hover stays instant.
     const cards = $$(".project-card:not(.revealed)");
-    const COLS = 3;
-    const revealedRows = new Set();
 
     const cardObserver = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const idx = parseInt(entry.target.dataset.cardIdx, 10);
-          const row = Math.floor(idx / COLS);
-
-          if (revealedRows.has(row)) return;
-          revealedRows.add(row);
-
-          // Reveal all cards in this row with stagger
-          const start = row * COLS;
-          const end = Math.min(start + COLS, cards.length);
-          for (let i = start; i < end; i++) {
-            cards[i].style.transitionDelay = `${(i - start) * 120}ms`;
-            cards[i].classList.add("revealed");
-            cardObserver.unobserve(cards[i]);
-          }
-        });
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach((entry, i) => {
+            const card = entry.target;
+            const delay = Math.min(i, 5) * 90;
+            card.style.transitionDelay = `${delay}ms`;
+            card.classList.add("revealed");
+            cardObserver.unobserve(card);
+            setTimeout(() => { card.style.transitionDelay = ""; }, delay + 700);
+          });
       },
       { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );

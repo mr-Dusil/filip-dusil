@@ -18,6 +18,12 @@ stačí otevřít `index.html`.
 Texty se needitují v HTML, ale v `data.js`. Web je dvojjazyčný (CZ/EN),
 každý text má proto obě varianty.
 
+Karta projektu v Portfoliu čte z `data.js` i tato pole (vše volitelné):
+`client` (klient a obor), `highlight` (hlavní výsledek, zobrazí se přes
+obrázek), `role` (moje role v jedné větě), `category` (filtry: `bizdev`,
+`marketing`, `international`, `product`, `brand`), `status` (vlastní text místo „Aktivní klient“), `cosmoframe` (slug case study na
+cosmoframe.com) a `featured: 1, 2, 3…` (hlavní projekty, řadí se úplně dopředu v tomto pořadí).
+
 Obrázek projektu se přidá nahráním souboru do `images/` pojmenovaného podle
 projektu — např. projekt „Next Level Gems" hledá `images/next-level-gems.jpg`.
 Doporučený rozměr je 1200 × 675 px, do 300 KB. Kde obrázek chybí, zobrazí se

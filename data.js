@@ -7,22 +7,25 @@ const DATA = {
   name: "Filip Dusil",
   photo: "images/filip-dusil.jpg", // portrét do sekce "Kdo jsem" (9:16)
   subtitle: {
-    cs: "Business Development & Marketing Strategies",
-    en: "Business Development & Marketing Strategies",
+    cs: "CSO & Co-founder Cosmoframe · Business development & marketingové strategie",
+    en: "CSO & Co-founder at Cosmoframe · Business development & marketing strategy",
   },
+
+  // --- Pás klientů pod úvodem (běží dokola) ---
+  clients: ["Spider", "Next-level Gems", "House 4 Life", "LOEWE", "Dior", "Garden Parts", "Chcistín", "Clean & Play", "VAVAP", "Hydrocore", "AquaCare", "P2J", "ANJA servis", "Smart Impulse", "Square Sense", "JK74 HOLD"],
 
   // --- Hero Stats (replaces the earnings counter) ---
   heroStats: [
     {
-      value: 6,
-      suffix: "",
+      value: 7,
+      suffix: "+",
       label: {
-        cs: "let se pohybuji v oboru IT & marketingu",
-        en: "years in IT & marketing",
+        cs: "let v IT",
+        en: "years in IT",
       },
     },
     {
-      value: 2,
+      value: 4, // desetinná čísla fungují, např. 3.5 → "3,5" / "3.5"
       suffix: "+",
       label: {
         cs: "roky se aktivně věnuji B2B obchodu a tvorbě marketingových strategií",
@@ -30,7 +33,7 @@ const DATA = {
       },
     },
     {
-      value: 15,
+      value: 100,
       suffix: "+",
       label: {
         cs: "realizovaných projektů",
@@ -54,66 +57,123 @@ const DATA = {
 
   // --- About Me ---
   about: {
-    cs: `Ahoj, jsem Filip. Už při studiích jsem byl vždy člověk, co se snažil dělat něco navíc a chtěl se posouvat. Vždy mě to táhlo ke komunikaci a kreativitě a díky tomu jsem si vybudoval zkušenosti jak v oblasti technologií, tak v obchodu a marketingu. Dokážu přesně to, co dnešní doba s nástupem AI vyžaduje – přizpůsobit se. A navíc mě upřímně baví, když mohu propojovat technologie s lidmi.
+    cs: `Ahoj, jsem Filip. Baví mě propojovat obchod, marketing a technologie s lidmi. Za sebou mám 7 let v IT a přes 4 roky v B2B obchodu a tvorbě marketingových strategií.
 
-PS: Pokud zrovna neřeším business nebo nevytvářím nějakou cool marketingovou strategii, nejspíš mě najdete běhat po horách, sportovat nebo si užívat nějaké super dobrodružství v přírodě.`,
-    en: `Hi, I'm Filip. Even back in school, I was always the person trying to do something extra and push myself further. I've always been drawn to communication and creativity, and that's how I built up experience in technology as well as in sales and marketing. I can do exactly what today's world with the rise of AI demands – adapt. And honestly, I love it when I get to connect technology with people.
+Typická moje práce: rozvíjím business development v Česku i v zahraničí a firmám samostatně, od A do Z, vydělávám peníze. Díky technické praxi si navíc umím postavit i nástroje, které obchodu pomáhají. Pro obchodníky jsem například sám vyvinul hlasové CRM: po schůzce stačí nadiktovat poznámku a systém z ní vytvoří záznam u klienta i další follow-up, takže žádná domluva nezapadne.
 
-PS: When I'm not working on business or crafting some cool marketing strategy, you'll probably find me running in the mountains, doing sports, or enjoying a great adventure out in nature.`,
+Mimo práci mě nejspíš najdete běhat po horách nebo na nějakém dobrodružství v přírodě.`,
+    en: `Hi, I am Filip. I love connecting sales, marketing and technology with people. I have 7 years in IT and more than 4 years in B2B sales and marketing strategy.
+
+What I typically do: I drive business development in Czechia and abroad and, on my own from A to Z, make money for companies. Thanks to my technical background I can also build the tools that help sales. For example, I built a voice-first CRM for salespeople myself: after a meeting you just dictate a note and the system turns it into a client record and the next follow-up, so no agreement slips through the cracks.
+
+Outside work you will most likely find me running in the mountains or out on an adventure in nature.`,
   },
 
   // --- Focus Areas (cards in "About Me" section) ---
+  // --- 3 pillars of a successful business (section "Jak pomáhám") ---
+  // filter → which Portfolio filter the "examples" link switches to
+  pillars: {
+    cs: {
+      intro:
+        "Každý úspěšný byznys stojí na třech pilířích. Pomáhám firmám postavit všechny tři tak, aby do sebe zapadaly a jeden posiloval druhý.",
+      items: [
+        {
+          title: "Místo, kde vzniká konverze",
+          body: "Konverzní web, e-shop nebo aplikace. Místo, kde má zákazník udělat akci: poptat, koupit nebo se zaregistrovat. Hlídám, aby to pro něj bylo co nejsnazší a s minimem tření.",
+          points: ["Konverzní weby", "E-shopy", "Aplikace"],
+          filter: "product",
+        },
+        {
+          title: "Cesta, jak k vám zákazníci přijdou",
+          body: "Výkonnostní marketing, který na toto místo přivádí ty správné lidi. Nejčastěji přes Metu, Google a Sklik, podle potřeby i jinými kanály.",
+          points: ["Meta Ads", "Google Ads", "Sklik"],
+          filter: "marketing",
+        },
+        {
+          title: "Dlouhodobé budování značky",
+          body: "Značka, která je vidět, i když firma vypne výkonnostní kampaně. Obsahem a silnou identitou budujeme firmě dlouhodobou pozici na trhu.",
+          points: ["Brand identita", "Obsah a video", "Sociální sítě"],
+          filter: "brand",
+        },
+      ],
+    },
+    en: {
+      intro:
+        "Every successful business stands on three pillars. I help companies build all three so they fit together and each one makes the others stronger.",
+      items: [
+        {
+          title: "A place where conversion happens",
+          body: "A conversion-focused website, e-shop or app. The place where the customer takes action: enquires, buys or signs up. I make sure that step is as easy as possible, with minimal friction.",
+          points: ["Conversion websites", "E-shops", "Apps"],
+          filter: "product",
+        },
+        {
+          title: "A path that brings customers there",
+          body: "Performance marketing that brings the right people to that place. Most often through Meta, Google and Sklik, and other channels when they fit.",
+          points: ["Meta Ads", "Google Ads", "Sklik"],
+          filter: "marketing",
+        },
+        {
+          title: "Long-term brand building",
+          body: "A brand that stays visible even when the company switches off its performance campaigns. Through content and a strong identity, we build a lasting position in the market.",
+          points: ["Brand identity", "Content & video", "Social media"],
+          filter: "brand",
+        },
+      ],
+    },
+  },
+
   focusAreas: {
     cs: [
       {
-        icon: "🚀",
-        title: "Strategie",
+        icon: "building",
+        title: "Buduji firmy, nejen obchod",
         description:
-          "Bez jasného plánu nevíte, kam směřujete. Doba, kdy k úspěchu stačilo být dobrý klikač do kampaní, je pryč. Dnes potřebujete komplexní systém, který vaší značce zajistí udržitelný růst – a přesně ten vám pomůžu vybudovat.",
+          "Nejsem jen obchodník. Spoluzaložil jsem Cosmoframe a založil Roosteo, takže vím, co obnáší postavit firmu od nuly: nabídku, tým, procesy i čísla. Na byznys se dívám jako majitel, ne jako dodavatel.",
       },
       {
-        icon: "🤝",
-        title: "Partnerství & Networking",
+        icon: "handshake",
+        title: "Přivádím a uzavírám klienty",
         description:
-          "Baví mě propojovat se se zajímavými lidmi a budovat vztahy. Jedním z mých talentů je schopnost vidět příležitosti a naplno se jich chopit.",
+          "Od prvního kontaktu po podpis. Klienty jako Spider nebo Garden Parts jsem sám zobchodoval a dál s nimi jednám, v Česku i v zahraničí. Umím otevřít dveře i dotáhnout dohodu.",
       },
       {
-        icon: "📊",
-        title: "Analýza & Data",
+        icon: "chart",
+        title: "Vedu a zlepšuji",
         description:
-          "Data jsou dnes to nejcennější. Bez nich nevidíme, jak si reálně vedeme, ani na koho cílit. Využívám data-driven přístup a na základě přesných dat pak optimalizuji kampaně i procesy.",
+          "Řídím projekty i lidi, nastavuji procesy a podle dat je průběžně zlepšuji. Výsledek má být měřitelný: víc poptávek, nižší cena za zákazníka, rychlejší obchod.",
       },
       {
-        icon: "🌍",
-        title: "Expanze na nové trhy",
+        icon: "code",
+        title: "Rozumím technologiím za tím",
         description:
-          "Baví mě zahraniční trhy a ani v mladém věku jsem se nebál projektů, které jsem vedl na Blízkém východě i napříč celou Evropou. Každá země má svou vlastní kulturu, proto ke každému trhu i člověku přistupuji vždy individuálně.",
+          "7 let v IT mi dává výhodu, kterou běžný obchodník nemá. Rozumím tomu, jak fungují weby, e-shopy, automatizace i AI. Pro obchodníky jsem sám vyvinul hlasové CRM. Díky praxi mám přesah i do výroby: nejčastěji pracuji s výrobními firmami a nejsou mi cizí strojírenství, průmysl 4.0, IoT ani elektro.",
       },
     ],
     en: [
       {
-        icon: "🚀",
-        title: "Strategy",
+        icon: "building",
+        title: "I build companies, not just sales",
         description:
-          "Without a clear plan, you don't know where you're heading. The days when being good at clicking campaigns together was enough are long gone. Today you need a complete system that gives your brand sustainable growth – and that's exactly what I'll help you build.",
+          "I am more than a salesperson. I co-founded Cosmoframe and founded Roosteo, so I know what it takes to build a company from scratch: the offer, the team, the processes and the numbers. I look at business like an owner, not a vendor.",
       },
       {
-        icon: "🤝",
-        title: "Partnerships & Networking",
+        icon: "handshake",
+        title: "I win and close clients",
         description:
-          "I love connecting with interesting people and building relationships. One of my talents is spotting opportunities and seizing them fully.",
+          "From the first contact to the signature. I brought in clients like Spider and Garden Parts myself and keep leading the relationship, in Czechia and abroad. I can open doors and close the deal.",
       },
       {
-        icon: "📊",
-        title: "Analysis & Data",
+        icon: "chart",
+        title: "I lead and improve",
         description:
-          "Data is the most valuable asset today. Without it, we can't see how we're really doing or who to target. I use a data-driven approach and optimize campaigns and processes based on precise data.",
+          "I run projects and people, set up processes and keep improving them based on data. Results have to be measurable: more leads, lower cost per customer, faster sales.",
       },
       {
-        icon: "🌍",
-        title: "New Market Expansion",
+        icon: "code",
+        title: "I understand the tech behind it",
         description:
-          "I enjoy foreign markets, and even at a young age I wasn't afraid of the projects I led in the Middle East and across Europe. Every country has its own culture, so I always approach each market – and each person – individually.",
+          "7 years in IT give me an edge most salespeople do not have. I understand how websites, e-shops, automation and AI work. I built a voice-first CRM for salespeople myself. My experience also reaches into manufacturing: I work most often with manufacturers, and engineering, Industry 4.0, IoT and electrical work are familiar ground.",
       },
     ],
   },
@@ -176,9 +236,21 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       },
     },
     {
+      title: { cs: "CEO & zakladatel", en: "CEO & Founder" },
+      company: "Roosteo",
+      companyUrl: "https://www.roosteo.cz",
+      type: { cs: "Na plný úvazek", en: "Full-time" },
+      start: "2025-12", end: "2026-08",
+      location: { cs: "Brno · Hybridně", en: "Brno · Hybrid" },
+      description: {
+        cs: "V prosinci 2025 jsem založil své druhé studio – Roosteo, které se na rozdíl od kreativního Cosmoframe zaměřovalo čistě na výkon. Jako CEO jsem aktivně a samostatně jednal s malými a středně velkými firmami a sám si získával zakázky. Větší projekty jsem delegoval na tým – celkově jsem spolupracoval s více než 5 lidmi. Řešil jsem celý obchodní i projektový cyklus: od cold callingu přes prezentace, jednání a closing klienta, přes vývoj a vedení projektů až po finální předání, obhájení odvedené práce, udržování vztahů a follow-upy. To vše mě naučilo tvrdou realitu businessu.",
+        en: "In December 2025, I founded my second studio – Roosteo, which, unlike the creative Cosmoframe, focused purely on performance. As CEO, I actively and independently negotiated with small and medium-sized companies and won contracts myself. I delegated larger projects to the team – in total, I collaborated with more than 5 people. I handled the entire sales and project cycle: from cold calling through presentations, negotiations and closing, to development and project leadership, final handover, defending the delivered work, maintaining relationships and follow-ups. All of that taught me the hard reality of business.",
+      },
+    },
+    {
       title: {
-        cs: "CSO – strategický marketing & business development",
-        en: "CSO – Strategic Marketing & Business Development",
+        cs: "CSO & Co-founder – strategický marketing & business development",
+        en: "CSO & Co-founder – Strategic Marketing & Business Development",
       },
       company: "Cosmoframe",
       companyUrl: "https://www.cosmoframe.com",
@@ -186,20 +258,8 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       start: "2025-08", end: null,
       location: { cs: "Brno · Hybridně", en: "Brno · Hybrid" },
       description: {
-        cs: "V srpnu 2025 jsem se rozhodl položit se do podnikání naplno a společně s kolegy jsme založili studio Cosmoframe. Osobně zastávám největší roli ve strategickém marketingu a business developmentu. Cosmoframe se věnuje kreativnější části tvorby – brand designu a budování značkové identity, kreativě a video editingu.",
-        en: "In August 2025, I decided to go all in on business and, together with colleagues, we founded the studio Cosmoframe. I personally take the biggest role in strategic marketing and business development. Cosmoframe focuses on the more creative side of the work – brand design and brand identity, creative work, and video editing.",
-      },
-    },
-    {
-      title: { cs: "CEO & zakladatel", en: "CEO & Founder" },
-      company: "Roosteo",
-      companyUrl: "https://www.roosteo.cz",
-      type: { cs: "Na plný úvazek", en: "Full-time" },
-      start: "2025-12", end: null,
-      location: { cs: "Brno · Hybridně", en: "Brno · Hybrid" },
-      description: {
-        cs: "V prosinci 2025 jsem založil své druhé studio – Roosteo, které se na rozdíl od kreativního Cosmoframe zaměřuje čistě na výkon. Jako CEO aktivně a samostatně jednám s malými a středně velkými firmami a sám si získávám zakázky. Větší projekty deleguji na tým – celkově spolupracuji s více než 5 lidmi. Řeším celý obchodní i projektový cyklus: od cold callingu přes prezentace, jednání a closing klienta, přes vývoj a vedení projektů až po finální předání, obhájení odvedené práce, udržování vztahů a follow-upy. To vše mě naučilo tvrdou realitu businessu.",
-        en: "In December 2025, I founded my second studio – Roosteo, which, unlike the creative Cosmoframe, focuses purely on performance. As CEO, I actively and independently negotiate with small and medium-sized companies and win contracts myself. I delegate larger projects to the team – in total, I collaborate with more than 5 people. I handle the entire sales and project cycle: from cold calling through presentations, negotiations and closing, to development and project leadership, final handover, defending the delivered work, maintaining relationships and follow-ups. All of that taught me the hard reality of business.",
+        cs: "V srpnu 2025 jsem se rozhodl jít do podnikání naplno a společně s kolegy jsme založili Cosmoframe. Osobně mám na starosti hlavně strategický marketing a business development. V Cosmoframe propojujeme kreativu, tedy brand design, budování značkové identity a video, s technologiemi a výkonnostním marketingem. Pro firmy jsme strategický partner pro růst: nedodáváme jen hezké prezentace a sliby, ale měřitelné výsledky v růstu a prodejích. Od září 2026 se naplno věnuji rozvoji Cosmoframe.",
+        en: "In August 2025, I decided to go all in on business and, together with colleagues, we founded Cosmoframe. I am mainly responsible for strategic marketing and business development. At Cosmoframe we combine creative work, meaning brand design, brand identity and video, with technology and performance marketing. We are a strategic growth partner for companies: we do not deliver pretty decks and promises, but measurable results in growth and sales. Since September 2026, I have been fully focused on growing Cosmoframe.",
       },
     },
   ],
@@ -264,42 +324,96 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
   projects: [
     {
       name: "LOEWE",
+      client: { cs: "Smart Impulse · Saúdská Arábie", en: "Smart Impulse · Saudi Arabia" },
+      highlight: { cs: "Butiky v Rijádu a Džiddě", en: "Boutiques in Riyadh & Jeddah" },
+      role: { cs: "Lokální partneři, vyjednávání cen a vzdálené řízení instalace", en: "Local partners, price negotiation and remote delivery management" },
+      category: ["international"],
       initials: "LO",
       year: 2025,
       date: "2025-04", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
-      hasWeb: false,
-      webUrl: "",
+      hasWeb: true,
+      webUrl: "https://www.smart-impulse.com/en/",
       ogImage: "",
       tags: {
         cs: ["Mezinárodní obchod", "Projektové řízení", "IoT"],
         en: ["International Business", "Project Management", "IoT"],
       },
       detail: {
-        cs: "V roli projektově-obchodního manažera jsem přijal náročnou výzvu zajistit kompletní realizaci IoT projektů na Blízkém východě pro klienta Smart-Impulse. Zcela samostatně a s minimem vstupních dat jsem vybudoval síť spolehlivých lokálních partnerů a vyjednal optimální cenové podmínky. Následně jsem na dálku úspěšně zkoordinoval a odřídil end-to-end instalaci chytrých zařízení do butiků LOEWE napříč Saúdskou Arábií, primárně v Rijádu a Džiddě. Projekt byl i přes geografické a logistické výzvy dodán bezchybně a v termínu.",
-        en: "As the project and business manager, I took on the demanding challenge of delivering IoT projects in the Middle East for the client Smart-Impulse. Entirely on my own and with minimal input data, I built a network of reliable local partners and negotiated optimal pricing terms. I then remotely coordinated and managed the end-to-end installation of smart devices in LOEWE boutiques across Saudi Arabia, primarily in Riyadh and Jeddah. Despite the geographical and logistical challenges, the project was delivered flawlessly and on time.",
+        cs: "Pro Smart Impulse, firmu, která měří a vyhodnocuje spotřebu energie v budovách, jsem jako projektově-obchodní manažer zajistil kompletní instalaci jejich IoT zařízení do butiků LOEWE v Saúdské Arábii, hlavně v Rijádu a Džiddě. Zcela samostatně a s minimem vstupních dat jsem našel a vybral lokální instalační partnery, vyjednal s nimi ceny a na dálku odřídil celou instalaci od začátku do konce. Projekt byl i přes geografické a logistické výzvy dodán bez chyb a v termínu. Přímo na něj navázala zakázka pro butiky Dior v Dubaji.",
+        en: "For Smart Impulse, a company that measures and analyses energy use in buildings, I acted as project and business manager and delivered the full installation of their IoT devices in LOEWE boutiques in Saudi Arabia, mainly in Riyadh and Jeddah. Entirely on my own and with minimal input data, I found and selected local installation partners, negotiated their prices and managed the whole installation remotely from start to finish. Despite the geographical and logistical challenges, the project was delivered flawlessly and on time. It led directly to the follow-up contract for Dior boutiques in Dubai.",
       },
     },
     {
       name: "Dior culture",
+      client: { cs: "Smart Impulse · SAE", en: "Smart Impulse · UAE" },
+      highlight: { cs: "Luxusní butiky v Dubaji", en: "Luxury boutiques in Dubai" },
+      role: { cs: "Navazující zakázka, zasmluvnění partnerů, vzdálené řízení", en: "Follow-up contract, contracting partners, remote management" },
+      category: ["international"],
       initials: "DC",
       year: 2025,
       date: "2025-05", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
-      hasWeb: false,
-      webUrl: "",
+      hasWeb: true,
+      webUrl: "https://www.smart-impulse.com/en/",
       ogImage: "",
       tags: {
         cs: ["Mezinárodní obchod", "Projektové řízení", "IoT"],
         en: ["International Business", "Project Management", "IoT"],
       },
       detail: {
-        cs: "Na základě prokazatelné rychlosti, mých exekutivních schopností a úspěšné realizace prodejen v Saúdské Arábii nám klient Smart-Impulse s plnou důvěrou svěřil další prestižní zakázku. Mou rolí bylo zajistit bezproblémový chod implementace IoT technologií do luxusních butiků Dior v Dubaji. Navázal jsem na osvědčené postupy z předchozích fází, úspěšně nasmlouval místní partnery a zajistil precizní vzdálený management celé instalace. Projekt proběhl naprosto hladce a splnil ty nejpřísnější standardy.",
-        en: "Based on my proven speed, executive skills, and the successful rollout of the stores in Saudi Arabia, the client Smart-Impulse entrusted us with another prestigious contract. My role was to ensure the smooth implementation of IoT technology in the luxury Dior boutiques in Dubai. I built on the proven procedures from the previous phases, successfully contracted local partners, and ensured precise remote management of the entire installation. The project ran perfectly smoothly and met the strictest standards.",
+        cs: "Díky rychlé a bezchybné realizaci butiků LOEWE v Saúdské Arábii nám Smart Impulse svěřil navazující zakázku: instalaci jejich IoT zařízení pro měření spotřeby energie do luxusních butiků Dior v Dubaji. Opět jsem vybral a zasmluvnil místní instalační partnery, vyjednal ceny a na dálku řídil celý průběh instalace. Projekt proběhl hladce a splnil ty nejpřísnější standardy luxusního retailu.",
+        en: "Thanks to the fast and flawless delivery of the LOEWE boutiques in Saudi Arabia, Smart Impulse entrusted us with a follow-up contract: installing their energy-monitoring IoT devices in luxury Dior boutiques in Dubai. Once again I selected and contracted local installation partners, negotiated prices and managed the whole installation remotely. The project ran smoothly and met the strictest standards of luxury retail.",
+      },
+    },
+    {
+      name: "Germany IoT",
+      client: { cs: "Smart Impulse · Německo", en: "Smart Impulse · Germany" },
+      highlight: { cs: "Instalace IoT zařízení · Německo", en: "IoT installation · Germany" },
+      role: { cs: "Výběr partnerů, vyjednání cen a řízení instalace", en: "Selecting partners, negotiating prices and running the installation" },
+      category: ["international"],
+      initials: "DE",
+      year: 2025,
+      isActive: false,
+      hasWeb: true,
+      webUrl: "https://www.smart-impulse.com/en/",
+      ogImage: "",
+      tags: {
+        cs: ["Mezinárodní obchod", "Projektové řízení", "IoT"],
+        en: ["International Business", "Project Management", "IoT"],
+      },
+      detail: {
+        cs: "IoT projekt v Německu pro Smart Impulse, firmu, která měří a vyhodnocuje spotřebu energie v budovách. Zajistil jsem celou realizaci: našel a vybral místní instalační partnery, vyjednal s nimi ceny a řídil průběh instalace IoT zařízení, na dálku i osobně na místě.",
+        en: "An IoT project in Germany for Smart Impulse, a company that measures and analyses energy use in buildings. I handled the whole delivery: I found and selected local installation partners, negotiated their prices and ran the installation of the IoT devices, both remotely and on site.",
+      },
+    },
+    {
+      name: "Austria IoT",
+      client: { cs: "Smart Impulse · Rakousko", en: "Smart Impulse · Austria" },
+      highlight: { cs: "Instalace IoT zařízení · Rakousko", en: "IoT installation · Austria" },
+      role: { cs: "Výběr partnerů, vyjednání cen a řízení instalace", en: "Selecting partners, negotiating prices and running the installation" },
+      category: ["international"],
+      initials: "AT",
+      year: 2025,
+      isActive: false,
+      hasWeb: true,
+      webUrl: "https://www.smart-impulse.com/en/",
+      ogImage: "",
+      tags: {
+        cs: ["Mezinárodní obchod", "Projektové řízení", "IoT"],
+        en: ["International Business", "Project Management", "IoT"],
+      },
+      detail: {
+        cs: "IoT projekt v Rakousku pro Smart Impulse, firmu, která měří a vyhodnocuje spotřebu energie v budovách. Zajistil jsem celou realizaci: našel a vybral místní instalační partnery, vyjednal s nimi ceny a řídil průběh instalace IoT zařízení, na dálku i osobně na místě.",
+        en: "An IoT project in Austria for Smart Impulse, a company that measures and analyses energy use in buildings. I handled the whole delivery: I found and selected local installation partners, negotiated their prices and ran the installation of the IoT devices, both remotely and on site.",
       },
     },
     {
       name: "Bellitex",
+      client: { cs: "Retailový řetězec", en: "Retail chain" },
+      highlight: { cs: "Mobilní aplikace pro Android", en: "Android mobile app" },
+      role: { cs: "Junior programátor: návrh a vývoj aplikace, UX/UI postavené na psychologii zákazníka", en: "Junior developer: app design and development, UX/UI built on customer psychology" },
+      category: ["product"],
       initials: "BE",
       year: 2025,
       date: "2025-02", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
@@ -312,54 +426,66 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         en: ["IT", "UX/UI", "Design"],
       },
       detail: {
-        cs: "Pro retailový řetězec Bellitex jsem samostatně navrhl a vyvinul mobilní aplikaci pro platformu Android. Klíčovým prvkem celého projektu byla hluboká integrace zákaznické psychologie do samotného návrhu. Striktně jsem se zaměřil na precizní UX/UI a kreativní design s jasným cílem – dodat produkt, který není pouze vizuálně atraktivní, ale především maximálně intuitivní pro koncové uživatele. Výsledkem je funkční a moderní aplikace, která poskytuje bezproblémový uživatelský zážitek a usnadňuje interakci se značkou.",
-        en: "For the retail chain Bellitex, I independently designed and developed a mobile application for the Android platform. A key element of the whole project was deeply integrating customer psychology into the design itself. I focused strictly on precise UX/UI and creative design with one clear goal – to deliver a product that is not only visually attractive, but above all maximally intuitive for end users. The result is a functional, modern app that provides a seamless user experience and makes interacting with the brand easier.",
+        cs: "Jeden z mých prvních projektů v praxi: jako juniorní programátor jsem pro retailový řetězec Bellitex samostatně navrhl a vyvinul mobilní aplikaci pro platformu Android. Klíčovým prvkem celého projektu byla hluboká integrace zákaznické psychologie do samotného návrhu. Striktně jsem se zaměřil na precizní UX/UI a kreativní design s jasným cílem – dodat produkt, který není pouze vizuálně atraktivní, ale především maximálně intuitivní pro koncové uživatele. Výsledkem je funkční a moderní aplikace, která poskytuje bezproblémový uživatelský zážitek a usnadňuje interakci se značkou. Tenhle projekt mi dal základ, na kterém stavím dodnes: naučil mě dívat se na produkt očima zákazníka a chápat celou jeho cestu, od prvního otevření až po nákup.",
+        en: "One of my first real-world projects: as a junior developer, I independently designed and developed a mobile application for the Android platform for the retail chain Bellitex. A key element of the whole project was deeply integrating customer psychology into the design itself. I focused strictly on precise UX/UI and creative design with one clear goal – to deliver a product that is not only visually attractive, but above all maximally intuitive for end users. The result is a functional, modern app that provides a seamless user experience and makes interacting with the brand easier. This project gave me a foundation I still build on today: it taught me to see a product through the customer's eyes and understand their whole journey, from first opening the app to buying.",
       },
     },
     {
       name: "Scotland IoT",
+      client: { cs: "Square Sense · Velká Británie", en: "Square Sense · United Kingdom" },
+      highlight: { cs: "Edinburgh a Aberdeen", en: "Edinburgh & Aberdeen" },
+      role: { cs: "Osobní obhlídka, výběr partnerů, vyjednání cen a řízení instalace", en: "On-site survey, selecting partners, negotiating prices and running the installation" },
+      category: ["international"],
       initials: "SI",
       year: 2025,
       date: "2025-06", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
-      hasWeb: false,
-      webUrl: "",
+      hasWeb: true,
+      webUrl: "https://square-sense.com/",
       ogImage: "",
       tags: {
         cs: ["Projektové řízení", "Cestování", "IoT"],
         en: ["Project Management", "Travel", "IoT"],
       },
       detail: {
-        cs: "V roli projektového manažera jsem kompletně zastřešil realizaci dvou technologických IoT projektů ve Skotsku pro klienta Squaresense. Mým úkolem bylo zajistit nasazení chytrých zařízení do moderní kancelářské budovy v centru Edinburghu a do dalšího komerčního objektu v Aberdeenu. Pro garanci naprosto plynulého průběhu jsem osobně odcestoval do Velké Británie a provedl detailní fyzickou obhlídku obou lokací (site survey). Na základě těchto dat z terénu jsem vybral a zasmluvnil dva spolehlivé lokální partnery. Díky této precizní přípravě na místě proběhla o několik týdnů později samotná instalace technologií rychle a zcela bezchybně.",
-        en: "As project manager, I fully oversaw the delivery of two IoT technology projects in Scotland for the client Squaresense. My task was to ensure the deployment of smart devices in a modern office building in central Edinburgh and in another commercial property in Aberdeen. To guarantee a completely smooth process, I personally travelled to the UK and carried out a detailed physical site survey of both locations. Based on this field data, I selected and contracted two reliable local partners. Thanks to this precise on-site preparation, the installation itself went quickly and entirely flawlessly a few weeks later.",
+        cs: "Pro Square Sense, firmu, která pomocí dat o obsazenosti a využití budov pomáhá majitelům kancelářských a komerčních nemovitostí, jsem měl na starosti dva IoT projekty ve Skotsku: moderní kancelářskou budovu v centru Edinburghu a další komerční objekt v Aberdeenu. Moje hlavní práce byla zařídit celý projekt. Osobně jsem odcestoval do Skotska a udělal fyzickou obhlídku obou lokací. Pak jsem oslovil místní instalační partnery, vybral ty správné, vyjednal s nimi ceny a samostatně vedl průběh instalace IoT zařízení. Díky přípravě na místě proběhla instalace o několik týdnů později rychle a bez chyb.",
+        en: "For Square Sense, a company that helps owners of office and commercial buildings with data on occupancy and space use, I was in charge of two IoT projects in Scotland: a modern office building in central Edinburgh and another commercial property in Aberdeen. My main job was to make the whole project happen. I travelled to Scotland in person and surveyed both locations. I then approached local installation partners, picked the right ones, negotiated their prices and ran the installation of the IoT devices on my own. Thanks to the on-site preparation, the installation a few weeks later went quickly and without a hitch.",
       },
     },
     {
       name: "Portugal IoT",
+      client: { cs: "Square Sense · Portugalsko", en: "Square Sense · Portugal" },
+      highlight: { cs: "Lisabon", en: "Lisbon" },
+      role: { cs: "Průzkum trhu, výběr partnera, vyjednání cen a vzdálené řízení instalace", en: "Market research, selecting a partner, negotiating prices and remote installation management" },
+      category: ["international"],
       initials: "PI",
       year: 2025,
       date: "2025-07", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
-      hasWeb: false,
-      webUrl: "",
+      hasWeb: true,
+      webUrl: "https://square-sense.com/",
       ogImage: "",
       tags: {
         cs: ["Projektové řízení", "Mezinárodní obchod", "IoT"],
         en: ["Project Management", "International Business", "IoT"],
       },
       detail: {
-        cs: "V návaznosti na předchozí realizace jsem převzal řízení dalšího technologického IoT projektu, tentokrát v Portugalsku. Zcela samostatně jsem provedl rešerši lokálního trhu a úspěšně nasmlouval spolehlivého zahraničního partnera přímo v oblasti Lisabonu. Abychom eliminovali jakákoliv rizika před samotnou realizací, vyjednal jsem s ním a na dálku precizně zkoordinoval provedení detailní obhlídky lokace (site survey). Získaná data nám umožnila perfektně připravit půdu pro finální instalaci.",
-        en: "Building on the previous deliveries, I took over the management of another IoT technology project, this time in Portugal. Entirely on my own, I researched the local market and successfully contracted a reliable foreign partner right in the Lisbon area. To eliminate any risks ahead of the delivery itself, I negotiated with them and remotely coordinated a detailed site survey. The data we gathered let us perfectly prepare the ground for the final installation.",
+        cs: "Další IoT projekt pro Square Sense, tentokrát v Lisabonu. Zcela samostatně jsem prozkoumal místní trh, vybral spolehlivého instalačního partnera a vyjednal s ním ceny. Celý průběh jsem řídil na dálku: od detailní obhlídky lokace po přípravu finální instalace IoT zařízení.",
+        en: "Another IoT project for Square Sense, this time in Lisbon. Entirely on my own, I researched the local market, selected a reliable installation partner and negotiated their prices. I managed the whole process remotely, from a detailed site survey to preparing the final installation of the IoT devices.",
       },
     },
     {
       name: "Iwau - hra reality",
+      client: { cs: "Startup", en: "Start-up" },
+      highlight: { cs: "Pre-launch web", en: "Pre-launch website" },
+      role: { cs: "Získání klienta, prodejní copywriting a UX/UI", en: "Client acquisition, sales copywriting and UX/UI" },
+      category: ["bizdev", "product"],
       initials: "IW",
       year: 2026,
       date: "2026-01", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: false,
-      hasWeb: false,
-      webUrl: "",
+      hasWeb: true,
+      webUrl: "https://www.hrareality.cz/",
       ogImage: "",
       tags: {
         cs: ["UX/UI", "Grafika", "Obchod"],
@@ -372,24 +498,34 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
     },
     {
       name: "House 4 Life",
+      featured: 2, // pořadí mezi hlavními projekty
+      client: { cs: "Realitní kancelář · JK74 HOLD", en: "Real estate agency · JK74 HOLD" },
+      highlight: { cs: "Web a admin pro makléře", en: "Website and broker admin" },
+      role: { cs: "Získání klienta, strategická nabídka a vyjednání ceny", en: "Client acquisition, strategic offer and price negotiation" },
+      category: ["bizdev", "product", "brand"],
+      cosmoframe: "house4life", // case study na cosmoframe.com/work/<slug>
       initials: "HL",
       year: 2026,
       date: "2026-02", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
       isActive: true,
-      hasWeb: false,
-      webUrl: "",
+      hasWeb: true,
+      webUrl: "https://www.house4lifereality.cz/",
       ogImage: "",
       tags: {
         cs: ["Obchod", "Marketing", "UX/UI"],
         en: ["Business", "Marketing", "UX/UI"],
       },
       detail: {
-        cs: "V rámci aktivního B2B developmentu jsem napřímo oslovil společnost House 4 Life, patřící do silného investičního holdingu JK74-hold. Díky pečlivému zmapování jejich obchodních potřeb jsem připravil přesvědčivou strategickou nabídku a úspěšně odřídil cenové vyjednávání, které vedlo k zisku zakázky. Pro klienta jsme následně realizovali kompletní digitální řešení. Navrhli jsme zcela novou brand identitu a vyvinuli moderní webovou platformu s integrovaným administračním panelem na míru pro realitní makléře. Tento projekt položil pevné technologické i vizuální základy pro úspěšný start jejich nové realitní kanceláře na trhu.",
-        en: "As part of active B2B development, I directly approached House 4 Life, a company belonging to the strong investment holding JK74-hold. By carefully mapping their business needs, I prepared a persuasive strategic offer and successfully led the price negotiations that won us the contract. We then delivered a complete digital solution for the client. We designed an entirely new brand identity and developed a modern web platform with a custom-built admin panel for real estate agents. The project laid solid technological and visual foundations for the successful market launch of their new real estate agency.",
+        cs: "V rámci aktivního B2B developmentu jsem napřímo oslovil společnost House 4 Life, patřící do silného investičního holdingu JK74 HOLD. Díky pečlivému zmapování jejich obchodních potřeb jsem připravil přesvědčivou strategickou nabídku a úspěšně odřídil cenové vyjednávání, které vedlo k zisku zakázky. Pro klienta jsme následně realizovali kompletní digitální řešení. Navrhli jsme zcela novou brand identitu a vyvinuli moderní webovou platformu s integrovaným administračním panelem na míru pro realitní makléře. Tento projekt položil pevné technologické i vizuální základy pro úspěšný start jejich nové realitní kanceláře na trhu. Spolupráce s holdingem JK74 HOLD tím neskončila: připravuji nabídky i pro jeho další firmy, a právě tak vznikla například zakázka pro P2J.",
+        en: "As part of active B2B development, I directly approached House 4 Life, a company belonging to the strong investment holding JK74 HOLD. By carefully mapping their business needs, I prepared a persuasive strategic offer and successfully led the price negotiations that won us the contract. We then delivered a complete digital solution for the client. We designed an entirely new brand identity and developed a modern web platform with a custom-built admin panel for real estate agents. The project laid solid technological and visual foundations for the successful market launch of their new real estate agency. The cooperation with the JK74 HOLD group did not end there: I also prepare offers for its other companies, which is how the P2J contract came about.",
       },
     },
     {
       name: "P2J - motor-sport",
+      client: { cs: "Motocykly · JK74 HOLD", en: "Motorcycles · JK74 HOLD" },
+      highlight: { cs: "Web, e-shop a back-office", en: "Website, e-shop and back office" },
+      role: { cs: "Obchodní vedení projektu a marketingová strategie", en: "Commercial project lead and marketing strategy" },
+      category: ["bizdev", "marketing", "product"],
       initials: "PJ",
       year: 2026,
       date: "2026-04", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
@@ -402,30 +538,17 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         en: ["UX/UI", "Marketing", "Business"],
       },
       detail: {
-        cs: "Na základě prokazatelného úspěchu projektu House 4 Life jsme prohloubili spolupráci s investičním holdingem JK74-hold a získali další strategickou zakázku. Pro značku P2J v současnosti vyvíjíme komplexní digitální ekosystém. Jeho vizuálním jádrem je nový prémiový web s integrovaným e-shopem a online katalogem motocyklů, který je plně provázaný s robustním back-office systémem. Ten jsme navrhli na míru pro mechaniky, prodejce a management s cílem digitalizovat a maximálně zefektivnit řízení servisních zakázek i celého prodejního procesu. Kromě obchodního řízení projektu jsem kompletně zpracoval marketingovou strategii a zajistil precizní přípravu pro blížící se spuštění výkonnostních kampaní.",
-        en: "Building on the proven success of the House 4 Life project, we deepened our cooperation with the investment holding JK74-hold and won another strategic contract. For the P2J brand, we are currently developing a comprehensive digital ecosystem. Its visual core is a new premium website with an integrated e-shop and an online motorcycle catalogue, fully connected to a robust back-office system. We designed that system specifically for mechanics, sales staff, and management, with the goal of digitalizing and maximizing the efficiency of service order management and the entire sales process. Besides the commercial management of the project, I fully developed the marketing strategy and ensured precise preparation for the upcoming launch of performance campaigns.",
-      },
-    },
-    {
-      name: "Nano-fusion",
-      initials: "NF",
-      year: 2026,
-      date: "2026-03", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
-      isActive: false,
-      hasWeb: false,
-      webUrl: "",
-      ogImage: "",
-      tags: {
-        cs: ["Obchod", "Vyjednávání", "Closing"],
-        en: ["Business", "Negotiation", "Closing"],
-      },
-      detail: {
-        cs: "Prostřednictvím strategického cold callingu jsem napřímo oslovil společnost Nano-fusion. Na základě detailní analýzy jejich aktuálních obchodních potřeb jsem úspěšně vyjednal a uzavřel prodej komplexního rebrandingu a vývoje nového e-shopu. Po úspěšném podpisu smlouvy jsem exekutivu a technologický vývoj efektivně delegoval na obchodního partnera. Tento případ je čistou ukázkou mých akvizičních, vyjednávacích a komunikačních kompetencí v B2B prodeji, od prvního kontaktu až po úspěšný closing.",
-        en: "Through strategic cold calling, I directly approached the company Nano-fusion. Based on a detailed analysis of their current business needs, I successfully negotiated and closed the sale of a complete rebranding and the development of a new e-shop. After signing the contract, I effectively delegated the execution and technical development to a business partner. This case is a pure demonstration of my acquisition, negotiation, and communication skills in B2B sales – from the first contact all the way to a successful closing.",
+        cs: "Na základě prokazatelného úspěchu projektu House 4 Life jsme prohloubili spolupráci s investičním holdingem JK74 HOLD a získali další strategickou zakázku. Pro značku P2J v současnosti vyvíjíme komplexní digitální ekosystém. Jeho vizuálním jádrem je nový prémiový web s integrovaným e-shopem a online katalogem motocyklů, který je plně provázaný s robustním back-office systémem. Ten jsme navrhli na míru pro mechaniky, prodejce a management s cílem digitalizovat a maximálně zefektivnit řízení servisních zakázek i celého prodejního procesu. Kromě obchodního řízení projektu jsem kompletně zpracoval marketingovou strategii a zajistil precizní přípravu pro blížící se spuštění výkonnostních kampaní.",
+        en: "Building on the proven success of the House 4 Life project, we deepened our cooperation with the investment holding JK74 HOLD and won another strategic contract. For the P2J brand, we are currently developing a comprehensive digital ecosystem. Its visual core is a new premium website with an integrated e-shop and an online motorcycle catalogue, fully connected to a robust back-office system. We designed that system specifically for mechanics, sales staff, and management, with the goal of digitalizing and maximizing the efficiency of service order management and the entire sales process. Besides the commercial management of the project, I fully developed the marketing strategy and ensured precise preparation for the upcoming launch of performance campaigns.",
       },
     },
     {
       name: "Clean & Play",
+      client: { cs: "Čištění sportovních povrchů", en: "Sports surface cleaning" },
+      highlight: { cs: "Konverzní web a prodejní trychtýř", en: "Conversion website and sales funnel" },
+      role: { cs: "Získání klienta, marketingová strategie a trychtýře", en: "Client acquisition, marketing strategy and funnels" },
+      category: ["bizdev", "marketing", "product"],
+      cosmoframe: "clean-play", // case study na cosmoframe.com/work/<slug>
       initials: "CP",
       year: 2026,
       date: "2026-06", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
@@ -444,10 +567,15 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
     },
     {
       name: "AquaCare",
+      client: { cs: "Čištění střech a fasád", en: "Roof and facade cleaning" },
+      highlight: { cs: "16 videí pro sociální sítě", en: "16 videos for social media" },
+      role: { cs: "Získání klienta, kreativní koncept, režie a obsahová strategie", en: "Client acquisition, creative concept, directing and content strategy" },
+      category: ["bizdev", "marketing", "brand"],
+      cosmoframe: "aquacare", // case study na cosmoframe.com/work/<slug>
       initials: "AC",
       year: 2026,
       date: "2026-08", // volitelne "RRRR-MM", napr. "2026-03" – ridi razeni i zobrazeni
-      isActive: true,
+      isActive: false,
       hasWeb: false,
       webUrl: "",
       ogImage: "",
@@ -465,6 +593,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
           {
             heading: "Moje role",
             body: [
+              "Získání klienta a obchodní jednání",
               "Kreativní koncept a scénáře jednotlivých videí",
               "Plánování natáčecích dnů a režie na place",
               "Střih, postprodukce a finální zpracování",
@@ -484,6 +613,7 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
           {
             heading: "My role",
             body: [
+              "Winning the client and leading the business talks",
               "Creative concept and scripts for individual videos",
               "Planning shooting days and directing on set",
               "Editing, post-production, and final delivery",
@@ -497,17 +627,511 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         ],
       },
     },
+
+    // ---------- Cosmoframe case studies ----------
+    // Each one says what *I* did (bringing the client, negotiating, strategy);
+    // the full studio case study is linked through `cosmoframe`.
+    {
+      name: "Next-level Gems",
+      featured: 3, // pořadí mezi hlavními projekty
+      client: { cs: "Broušené drahokamy · e-shop", en: "Cut gemstones · e-shop" },
+      highlight: { cs: "Z 1 000 na 1M+ zhlédnutí za měsíc", en: "From 1K to 1M+ views in one month" },
+      role: { cs: "Strategie výkonnostních kampaní v Evropě a USA, typologie zákazníků", en: "Performance campaign strategy across Europe and the US, customer typology" },
+      category: ["marketing", "international", "brand"],
+      cosmoframe: "next-level-gems",
+      initials: "NG",
+      year: 2026,
+      isActive: true,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["Výkonnostní marketing", "Meta Ads", "Typologie zákazníků"],
+        en: ["Performance Marketing", "Meta Ads", "Customer Typology"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "Pavel Gadas ručně brousí vzácné drahokamy a prodává je pod značkou Next-level Gems. Cosmoframe pro něj tvoří obsah, placené kampaně, prémiový e-shop i tiskoviny.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Strategie výkonnostních kampaní na Meta napříč Evropou a Amerikou",
+              "Typologie zákazníků: kdo drahokamy kupuje, z jakého důvodu a na kterém trhu",
+              "Testování kreativ a úpravy kampaní podle dat",
+            ],
+          },
+          {
+            heading: "Výsledek",
+            body: "Zhlédnutí vyrostla z přibližně 1 000 na více než milion za jeden měsíc. Po spuštění obsahu a kampaní se kolekce čtyřikrát vyprodaly.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "Pavel Gadas cuts rare gemstones by hand and sells them under the Next-level Gems brand. Cosmoframe produces his content, paid campaigns, premium e-shop and print materials.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Strategy for Meta performance campaigns across Europe and America",
+              "Customer typology: who buys gemstones, why, and in which market",
+              "Creative testing and data-driven campaign adjustments",
+            ],
+          },
+          {
+            heading: "Result",
+            body: "Views grew from around 1,000 to more than a million in a single month. After the content and campaigns went live, the collections sold out four times.",
+          },
+        ],
+      },
+    },
+    {
+      name: "Hydrocore",
+      client: { cs: "Čištění střech a fasád", en: "Roof and facade cleaning" },
+      highlight: { cs: "24+ poptávek za 13 750 Kč v reklamě", en: "24+ leads from CZK 13,750 in ad spend" },
+      role: { cs: "Získání klienta, marketingová strategie a placená reklama", en: "Client acquisition, marketing strategy and paid ads" },
+      category: ["bizdev", "marketing"],
+      cosmoframe: "hydrocore",
+      initials: "HC",
+      year: 2026,
+      isActive: false,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["Akvizice", "Výkonnostní marketing", "Web a video"],
+        en: ["Acquisition", "Performance Marketing", "Web & Video"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "Hydrocore čistí střechy a fasády. Začínali jsme od nuly: bez webu, bez obsahu a bez poptávek.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Získání klienta a vedení obchodního jednání",
+              "Marketingová strategie a nastavení placených kampaní",
+              "Propojení videa, webu a reklamy do jednoho trychtýře, který přivádí poptávky",
+            ],
+          },
+          {
+            heading: "Výsledek",
+            body: "Za 13 750 Kč v reklamě přišlo přes 24 ověřených poptávek v odhadované hodnotě kolem 750 000 Kč (při průměrné zakázce zhruba 30 000 Kč). První organické video mělo přes 15 000 zhlédnutí.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "Hydrocore cleans roofs and facades. We started from zero: no website, no content and no enquiries.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Winning the client and leading the business talks",
+              "Marketing strategy and paid campaign setup",
+              "Connecting video, website and ads into one funnel that brings in leads",
+            ],
+          },
+          {
+            heading: "Result",
+            body: "CZK 13,750 in ad spend brought more than 24 verified enquiries, worth an estimated CZK 750,000 (at an average job of about CZK 30,000). The first organic video passed 15,000 views.",
+          },
+        ],
+      },
+    },
+    {
+      name: "Spider",
+      featured: 1, // pořadí mezi hlavními projekty
+      client: { cs: "Svahové sekačky · dealeři ve 46 zemích", en: "Slope mowers · dealers in 46 countries" },
+      highlight: { cs: "Launch Trimmaster 90 a nové weby pro Evropu a USA", en: "Trimmaster 90 launch and new EU & US websites" },
+      role: { cs: "Získání klienta, vyjednávání a obsahová strategie launche", en: "Client acquisition, negotiation and launch content strategy" },
+      category: ["bizdev", "marketing", "international", "brand", "product"],
+      cosmoframe: "spider",
+      initials: "SP",
+      year: 2026,
+      isActive: true,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["Akvizice", "Social media", "Video", "Web"],
+        en: ["Acquisition", "Social Media", "Video", "Website"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "Spider vyrábí dálkově ovládané svahové sekačky a prodává je přes dealery ve 46 zemích.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Získání klienta a obchodní jednání",
+              "Obsahová strategie launche pro placenou reklamu i organický dosah",
+            ],
+          },
+          {
+            heading: "Co jsme dodali",
+            body: "Kompletní launch set pro novou sekačku Trimmaster 90: šest postů ve formátech 4:5 a 9:16, launch reel, animovaný post, reel pro celou řadu Spider a promo film pro lis na listí bioPRESSMASTER.",
+          },
+          {
+            heading: "Na čem pracujeme teď",
+            body: "Předěláváme evropský a americký web Spideru s mezinárodním přesahem, aby značka i její dealeři měli silnou prezentaci na obou trzích.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "Spider builds remote-controlled slope mowers and sells them through dealers in 46 countries.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Winning the client and leading the business talks",
+              "Launch content strategy for both paid and organic reach",
+            ],
+          },
+          {
+            heading: "What we delivered",
+            body: "A complete launch set for the new Trimmaster 90 mower: six posts in 4:5 and 9:16, a launch reel, an animated post, a reel for the full Spider range and a promo film for the bioPRESSMASTER leaf press.",
+          },
+          {
+            heading: "What we are working on now",
+            body: "We are rebuilding Spider's European and American websites with an international reach, so the brand and its dealers have a strong presence in both markets.",
+          },
+        ],
+      },
+    },
+    {
+      name: "VAVAP",
+      client: { cs: "Úklid firem · Brno", en: "Commercial cleaning · Brno" },
+      highlight: { cs: "Web, který prodává zakázku, ne jen úklid", en: "A site that sells the contract, not just cleaning" },
+      role: { cs: "Získání klienta a strategie webu", en: "Client acquisition and website strategy" },
+      category: ["bizdev", "product"],
+      cosmoframe: "vavap",
+      initials: "VA",
+      year: 2026,
+      isActive: true,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["Akvizice", "Web", "B2B"],
+        en: ["Acquisition", "Website", "B2B"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "VAVAP uklízí v Brně kanceláře, školy, zdravotnická zařízení, bytové domy i průmyslové areály.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Získání klienta a obchodní jednání",
+              "Strategie webu: co musí firemní zákazník vidět, aby poptal",
+            ],
+          },
+          {
+            heading: "Co jsme dodali",
+            body: "Web se skutečnými fotkami před a po z brněnských zakázek, procesem ve čtyřech krocích a slibem odpovědi do 24 hodin.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "VAVAP cleans offices, schools, healthcare facilities, residential buildings and industrial sites in Brno.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Winning the client and leading the business talks",
+              "Website strategy: what a business customer needs to see before they enquire",
+            ],
+          },
+          {
+            heading: "What we delivered",
+            body: "A website with real before-and-after photos from Brno jobs, a four-step process and a promise of a reply within 24 hours.",
+          },
+        ],
+      },
+    },
+    {
+      name: "ANJA servis",
+      client: { cs: "Úklid domácností · Brno", en: "Home cleaning · Brno" },
+      highlight: { cs: "Navazující zakázka po VAVAP", en: "Follow-up contract after VAVAP" },
+      role: { cs: "Získání navazující zakázky a strategie webu", en: "Winning the follow-up contract and website strategy" },
+      category: ["bizdev", "product"],
+      cosmoframe: "anja-servis",
+      initials: "AN",
+      year: 2026,
+      isActive: true,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["Akvizice", "Web", "B2C"],
+        en: ["Acquisition", "Website", "B2C"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "ANJA servis je sesterská firma VAVAP, která uklízí domácnosti v Brně a okolí. Má vlastní web i vlastní zákazníky.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Získání navazující zakázky od stávajícího klienta",
+              "Strategie webu: rozptýlit obavy zákazníka dřív, než přijde řeč na cenu",
+            ],
+          },
+          {
+            heading: "Co jsme dodali",
+            body: "Web s hodnocením z Googlu, pojištěním a prověřenými pracovníky, šesti službami, dárkovými poukazy a tlačítkem pro volání, které je na mobilu stále po ruce.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "ANJA servis is VAVAP's sister company, cleaning homes in and around Brno. It has its own website and its own customers.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Winning a follow-up contract from an existing client",
+              "Website strategy: ease customers' worries before price comes up",
+            ],
+          },
+          {
+            heading: "What we delivered",
+            body: "A website with Google ratings, insurance and vetted cleaners, six services, gift vouchers and a call button that stays at hand on mobile.",
+          },
+        ],
+      },
+    },
+    {
+      name: "Hlasové CRM",
+      client: { cs: "Vlastní produkt · B2B obchod", en: "Own product · B2B sales" },
+      highlight: { cs: "Follow-up nadiktujete, CRM ho zapíše", en: "Dictate the follow-up, the CRM logs it" },
+      role: { cs: "Návrh a vývoj celého produktu, od nápadu po nasazení", en: "Designed and built the whole product, from idea to launch" },
+      category: ["product", "bizdev"],
+      status: { cs: "Ve vývoji", en: "In development" }, // overrides "Aktivní klient"
+      initials: "CRM",
+      year: 2026,
+      isActive: true,
+      hasWeb: false,
+      webUrl: "",
+      ogImage: "",
+      tags: {
+        cs: ["IT a vývoj", "AI", "Obchod"],
+        en: ["IT & Development", "AI", "Sales"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "Proč vzniklo",
+            body: "Obchodníci nemají čas po každém hovoru vypisovat poznámky do CRM, a tak se follow-upy ztrácejí. Hlasové CRM to řeší: poznámku stačí po schůzce nadiktovat česky do telefonu.",
+          },
+          {
+            heading: "Jak funguje",
+            body: [
+              "Hlasová poznámka se přepíše na text a AI z ní vytáhne klíčové údaje",
+              "Karta klienta s časovou osou všech kontaktů a AI shrnutím před schůzkou",
+              "Pipeline obchodů od nového leadu po vyhraný obchod",
+              "„Můj den“: přehled úkolů a připomenutí follow-upů",
+              "Sdílená data pro celý obchodní tým, uložená v EU",
+            ],
+          },
+          {
+            heading: "Moje role",
+            body: "Celý produkt jsem navrhl a vyvinul sám, od specifikace až po nasazení. Je to praktická ukázka toho, jak propojuji obchod s IT: vím, co obchodník v terénu potřebuje, a umím to postavit.",
+          },
+        ],
+        en: [
+          {
+            heading: "Why it exists",
+            body: "Salespeople have no time to type notes into a CRM after every call, so follow-ups get lost. The voice CRM fixes that: after a meeting, you just dictate a note into your phone in Czech.",
+          },
+          {
+            heading: "How it works",
+            body: [
+              "The voice note is transcribed and AI pulls out the key details",
+              "A client card with a timeline of every contact and an AI briefing before meetings",
+              "A deal pipeline from new lead to won deal",
+              "“My day”: an overview of tasks and follow-up reminders",
+              "Shared data for the whole sales team, stored in the EU",
+            ],
+          },
+          {
+            heading: "My role",
+            body: "I designed and built the whole product myself, from the specification to deployment. It is a practical example of how I connect sales with IT: I know what a salesperson in the field needs, and I can build it.",
+          },
+        ],
+      },
+    },
+    {
+      name: "Garden Parts",
+      client: { cs: "Náhradní díly na zahradní techniku · e-shop", en: "Garden machinery spare parts · e-shop" },
+      highlight: { cs: "Nový e-shop a strategie kampaní na první 3 měsíce", en: "New e-shop and a 3-month campaign strategy" },
+      role: { cs: "Získání a uzavření klienta, strategie výkonnostních kampaní", en: "Winning and closing the client, performance campaign strategy" },
+      category: ["bizdev", "marketing", "international", "product"],
+      initials: "GP",
+      year: 2026,
+      isActive: true,
+      hasWeb: true,
+      webUrl: "https://www.garden-parts.cz/",
+      ogImage: "",
+      tags: {
+        cs: ["Akvizice", "E-shop", "Výkonnostní marketing"],
+        en: ["Acquisition", "E-shop", "Performance Marketing"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "Garden Parts prodává náhradní díly na sekačky, traktory, křovinořezy a další zahradní techniku, včetně originálních dílů Briggs & Stratton. Obsluhuje zákazníky v Česku i v dalších zemích Evropy.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Oslovení klienta, vyjednávání a uzavření spolupráce",
+              "Strategie výkonnostních kampaní na první 3 měsíce po spuštění nového e-shopu",
+            ],
+          },
+          {
+            heading: "Co právě vzniká",
+            body: "Nový e-shop a první výkonnostní kampaně, které na něj budou přivádět zákazníky.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "Garden Parts sells spare parts for mowers, tractors, brush cutters and other garden machinery, including original Briggs & Stratton parts. It serves customers in the Czech Republic and other European countries.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Approaching the client, negotiating and closing the deal",
+              "Performance campaign strategy for the first 3 months after the new e-shop launches",
+            ],
+          },
+          {
+            heading: "In progress",
+            body: "A new e-shop and the first performance campaigns that will bring customers to it.",
+          },
+        ],
+      },
+    },
+    {
+      name: "Chcistín",
+      client: { cs: "Stínicí technika · Morava a Vysočina", en: "Window blinds & shading · Moravia" },
+      highlight: { cs: "Potenciální zákazník od 120 Kč", en: "Leads from CZK 120 each" },
+      role: { cs: "Marketingová strategie a výkonnostní kampaně na Metě", en: "Marketing strategy and Meta performance campaigns" },
+      category: ["marketing"],
+      initials: "CH",
+      year: 2026,
+      isActive: true,
+      hasWeb: true,
+      webUrl: "https://www.chcistin.cz/",
+      ogImage: "",
+      tags: {
+        cs: ["Výkonnostní marketing", "Meta Ads", "Generování poptávek"],
+        en: ["Performance Marketing", "Meta Ads", "Lead Generation"],
+      },
+      sections: {
+        cs: [
+          {
+            heading: "O klientovi",
+            body: "Chcistín dodává na míru žaluzie, rolety, plisé, venkovní žaluzie a sítě proti hmyzu. Působí na Moravě a Vysočině, zaměření dělá zdarma do 48 hodin a montáž do 14 dnů.",
+          },
+          {
+            heading: "Moje role",
+            body: [
+              "Marketingová strategie a nastavení výkonnostních kampaní na Metě",
+              "Cílení a vyhodnocování ceny za získaného potenciálního zákazníka",
+            ],
+          },
+          {
+            heading: "Výsledek",
+            body: "Kampaně přivádějí potenciální zákazníky zhruba za 120 až 225 Kč za kontakt.",
+          },
+        ],
+        en: [
+          {
+            heading: "About the client",
+            body: "Chcistín supplies made-to-measure blinds, roller shades, pleated blinds, exterior blinds and insect screens across Moravia and the Vysočina region, with a free on-site survey within 48 hours and installation within 14 days.",
+          },
+          {
+            heading: "My role",
+            body: [
+              "Marketing strategy and Meta performance campaign setup",
+              "Targeting and tracking the cost per potential customer",
+            ],
+          },
+          {
+            heading: "Result",
+            body: "The campaigns bring in potential customers at roughly CZK 120 to 225 per lead.",
+          },
+        ],
+      },
+    },
   ],
+
+  // --- Reference klientů ---
+  // Sekce „Co říkají klienti“ se na webu ukáže, jakmile tu bude aspoň jedna
+  // reference. Používejte jen skutečné citace se souhlasem klienta.
+  // Fotka je nepovinná (images/…); bez ní se ukážou iniciály.
+  // Příklad:
+  // {
+  //   quote: { cs: "Text reference česky…", en: "Quote in English…" },
+  //   name: "Jméno Příjmení",
+  //   role: { cs: "CEO, Firma s.r.o.", en: "CEO, Company Ltd." },
+  //   photo: "images/reference-jmeno.jpg",
+  //   project: "Spider", // název projektu z portfolia (nepovinné)
+  // },
+  testimonials: [],
 
   // --- UI Labels ---
   labels: {
     cs: {
+      hero: {
+        badge: "Každý den je nová příležitost",
+        lead: "Nejsem jen obchodník. Buduji firmy: přivádím klienty, vedu projekty i lidi, zlepšuji procesy a rozumím technologiím, na kterých to celé stojí. Od prvního jednání až po výsledky v číslech.",
+        float1: "Spider · dealeři ve 46 zemích",
+        float2: "Kampaně v Evropě a USA",
+        float3: "100+ realizovaných projektů",
+        clientsLabel: "Spolupracoval jsem s",
+      },
+      cta: {
+        book: "Rezervovat 30min konzultaci",
+        bookShort: "Domluvit schůzku",
+        call: "Zavolat",
+        write: "Napsat e-mail",
+        writeShort: "Napsat",
+      },
+      ctaBand: {
+        title: "Chcete podobné výsledky i pro svou firmu?",
+        text: "Za 30 minut společně projdeme, kde má vaše firma největší potenciál růstu a co s ním udělat. Nezávazně a bez prezentací do šuplíku.",
+      },
       nav: {
         home: "Domů",
         about: "O mně",
         experience: "Zkušenosti",
+        pillars: "Jak pomáhám",
         portfolio: "Portfolio",
         contact: "Kontakt",
+      },
+      pillars: {
+        sectionTitle: "JAK",
+        sectionTitleSpan: "POMÁHÁM",
+        sectionBg: "Method",
+        examples: "Ukázky z praxe",
       },
       about: {
         sectionTitle: "KDO",
@@ -531,15 +1155,34 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         delivered: "Realizace",
         status: "Status",
         visitWeb: "Navštívit web",
-        showDetails: "Zobrazit detaily",
+        showDetails: "Zobrazit case study",
         close: "Zavřít",
+        myRole: "Moje role",
+        keyPoint: "Klíčový bod",
+        caseStudy: "Case study na Cosmoframe",
+        showMore: "Zobrazit všechny projekty",
+        showLess: "Zobrazit méně",
+        filterLabel: "Filtr projektů",
+        filters: {
+          all: "Vše",
+          bizdev: "Business development",
+          marketing: "Marketing a výkon",
+          international: "Zahraniční projekty",
+          product: "Web a produkt",
+          brand: "Brand a obsah",
+        },
+      },
+      testimonials: {
+        sectionTitle: "CO ŘÍKAJÍ",
+        sectionTitleSpan: "KLIENTI",
+        sectionBg: "References",
       },
       contact: {
         sectionTitle: "KONTAKT",
         sectionTitleSpan: "",
         sectionBg: "Contact",
-        heading: "Líbí se Vám má práce a chcete se dozvědět, jakým způsobem pracuji?",
-        cta: "Pokud ANO – zarezervujte si termín na 30minutovou schůzku, nebo mě kontaktujte přímo.",
+        heading: "Pojďme probrat, jak může vaše firma růst",
+        cta: "Vyberte si termín 30minutové konzultace v kalendáři vpravo. Nebo mi rovnou zavolejte či napište, co řešíte.",
         phone: "Telefon",
         email: "E-mail",
       },
@@ -548,12 +1191,38 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
       },
     },
     en: {
+      hero: {
+        badge: "Every day is a new opportunity",
+        lead: "I am more than a salesperson. I build companies: I bring in clients, lead projects and people, improve processes and understand the technology everything runs on. From the first meeting to results in numbers.",
+        float1: "Spider · dealers in 46 countries",
+        float2: "Campaigns across Europe & the US",
+        float3: "100+ delivered projects",
+        clientsLabel: "Clients I have worked with",
+      },
+      cta: {
+        book: "Book a 30-minute call",
+        bookShort: "Book a call",
+        call: "Call me",
+        write: "Send an email",
+        writeShort: "Email",
+      },
+      ctaBand: {
+        title: "Want results like these for your company?",
+        text: "In 30 minutes we will go through where your company has the biggest growth potential and what to do about it. No strings attached.",
+      },
       nav: {
         home: "Home",
         about: "About",
         experience: "Experience",
+        pillars: "How I help",
         portfolio: "Portfolio",
         contact: "Contact",
+      },
+      pillars: {
+        sectionTitle: "HOW I",
+        sectionTitleSpan: "HELP",
+        sectionBg: "Method",
+        examples: "See examples",
       },
       about: {
         sectionTitle: "WHO",
@@ -577,15 +1246,34 @@ PS: When I'm not working on business or crafting some cool marketing strategy, y
         delivered: "Delivered",
         status: "Status",
         visitWeb: "Visit Website",
-        showDetails: "Show Details",
+        showDetails: "View case study",
         close: "Close",
+        myRole: "My role",
+        keyPoint: "Key point",
+        caseStudy: "Case study on Cosmoframe",
+        showMore: "Show all projects",
+        showLess: "Show fewer",
+        filterLabel: "Filter projects",
+        filters: {
+          all: "All",
+          bizdev: "Business development",
+          marketing: "Marketing & performance",
+          international: "International",
+          product: "Web & product",
+          brand: "Brand & content",
+        },
+      },
+      testimonials: {
+        sectionTitle: "WHAT CLIENTS",
+        sectionTitleSpan: "SAY",
+        sectionBg: "References",
       },
       contact: {
         sectionTitle: "CONTACT",
         sectionTitleSpan: "",
         sectionBg: "Contact",
-        heading: "Do you like my work and want to learn how I operate?",
-        cta: "If YES – book a 30-minute meeting or contact me directly.",
+        heading: "Let's talk about how your company can grow",
+        cta: "Pick a time for a 30-minute call in the calendar on the right. Or call me or write what you are working on.",
         phone: "Phone",
         email: "Email",
       },

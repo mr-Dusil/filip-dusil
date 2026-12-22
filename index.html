@@ -29,11 +29,13 @@
         <li><a href="#hero" class="nav__link active" data-i18n="nav.home">Domů</a></li>
         <li><a href="#about" class="nav__link" data-i18n="nav.about">O mně</a></li>
         <li><a href="#experience" class="nav__link" data-i18n="nav.experience">Zkušenosti</a></li>
+        <li><a href="#pillars" class="nav__link" data-i18n="nav.pillars">Jak pomáhám</a></li>
         <li><a href="#portfolio" class="nav__link" data-i18n="nav.portfolio">Portfolio</a></li>
         <li><a href="#contact" class="nav__link" data-i18n="nav.contact">Kontakt</a></li>
       </ul>
 
       <div class="nav__controls">
+        <a class="btn btn--primary nav__cta" href="#contact" data-i18n="cta.bookShort">Domluvit schůzku</a>
         <button class="nav__btn" id="langToggle" aria-label="Switch language" title="Switch language">EN</button>
         <button class="nav__btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -49,15 +51,48 @@
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="hero">
-    <h1 class="hero__name">Filip Dusil</h1>
-    <p class="hero__subtitle" data-i18n="subtitle">Business Development &amp; Marketing Strategies</p>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="hero__badge"><span class="hero__badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">Každý den je nová příležitost</span></p>
+        <h1 class="hero__name">Filip Dusil</h1>
+        <p class="hero__subtitle">CSO &amp; Co-founder Cosmoframe</p>
+        <p class="hero__lead" data-i18n="hero.lead"></p>
 
-    <div class="hero__stats" id="heroStats">
-      <!-- Stats rendered by JS -->
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#contact">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span data-i18n="cta.book">Rezervovat 30min konzultaci</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="tel:+420702542677" data-contact="phone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span data-i18n="cta.call">Zavolat</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="mailto:filip.dusil.office@gmail.com" data-contact="email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span data-i18n="cta.write">Napsat e-mail</span>
+          </a>
+        </div>
+
+        <div class="hero__stats" id="heroStats">
+          <!-- Stats rendered by JS -->
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__photo">
+          <img src="images/filip-dusil.jpg" alt="Filip Dusil" width="900" height="1600" fetchpriority="high">
+        </div>
+        <div class="hero__float hero__float--1"><span class="hero__float-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span data-i18n="hero.float1"></span></div>
+        <div class="hero__float hero__float--2"><span class="hero__float-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><span data-i18n="hero.float2"></span></div>
+        <div class="hero__float hero__float--3"><span class="hero__float-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span><span data-i18n="hero.float3"></span></div>
+      </div>
     </div>
 
-    <div class="hero__scroll" aria-hidden="true">
-      <div class="hero__scroll-mouse"></div>
+    <div class="clients" aria-label="Klienti">
+      <p class="clients__label" data-i18n="hero.clientsLabel">Spolupracoval jsem s</p>
+      <div class="clients__track-wrap">
+        <ul class="clients__track" id="clientsTrack"></ul>
+      </div>
     </div>
   </section>
 
@@ -70,10 +105,7 @@
           <span class="title-bg" data-i18n="about.sectionBg">About</span>
         </div>
 
-        <div class="about__grid">
-          <div class="about__image-wrapper reveal" id="aboutImage">
-            <div class="about__image-placeholder" aria-label="Filip Dusil photo placeholder">👤</div>
-          </div>
+        <div class="about__grid about__grid--single">
           <div class="about__content">
             <p class="about__text reveal" id="aboutText"></p>
             <div class="about__cards-viewport">
@@ -106,6 +138,22 @@
     </div>
   </section>
 
+  <!-- ========== PILLARS (How I help) ========== -->
+  <section class="section" id="pillars">
+    <div class="section__container">
+      <div class="section-title reveal">
+        <h2 data-i18n="pillars.sectionTitle+pillars.sectionTitleSpan">Jak <span>pomáhám</span></h2>
+        <span class="title-bg" data-i18n="pillars.sectionBg">Method</span>
+      </div>
+
+      <p class="pillars__intro reveal" id="pillarsIntro"></p>
+
+      <div class="pillars__grid" id="pillarsGrid">
+        <!-- Pillar cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
   <!-- ========== PORTFOLIO ========== -->
   <section class="section section--alt" id="portfolio">
     <div class="section__container">
@@ -114,8 +162,39 @@
         <span class="title-bg" data-i18n="portfolio.sectionBg">Portfolio</span>
       </div>
 
+      <div class="portfolio__filters reveal" id="portfolioFilters" role="group" aria-label="Filtr projektů">
+        <!-- Filter chips rendered by JS -->
+      </div>
+
       <div class="portfolio__grid" id="portfolioGrid">
         <!-- Project cards rendered by JS -->
+      </div>
+
+      <div class="portfolio__more" id="portfolioMore">
+        <!-- "Show all" button rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS (shown only when data.js has some) ========== -->
+  <section class="section testimonials" id="testimonials" hidden>
+    <div class="section__container">
+      <div class="section-title reveal">
+        <h2 data-i18n="testimonials.sectionTitle+testimonials.sectionTitleSpan">CO ŘÍKAJÍ <span>KLIENTI</span></h2>
+        <span class="title-bg" data-i18n="testimonials.sectionBg">References</span>
+      </div>
+      <div class="testimonials__grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BAND ========== -->
+  <section class="cta-band" aria-labelledby="ctaBandTitle">
+    <div class="cta-band__inner reveal">
+      <h2 class="cta-band__title" id="ctaBandTitle" data-i18n="ctaBand.title">Chcete podobné výsledky i pro svou firmu?</h2>
+      <p class="cta-band__text" data-i18n="ctaBand.text"></p>
+      <div class="cta-band__actions">
+        <a class="btn btn--light btn--lg" href="#contact"><span data-i18n="cta.book">Rezervovat 30min konzultaci</span></a>
+        <a class="btn btn--on-dark btn--lg" href="tel:+420702542677" data-contact="phone"><span data-i18n="cta.call">Zavolat</span>&nbsp;<span data-contact-text="phone">+420 702 542 677</span></a>
       </div>
     </div>
   </section>
@@ -135,14 +214,14 @@
 
           <div class="contact__details">
             <div class="contact__item">
-              <div class="contact__icon">📞</div>
+              <div class="contact__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
               <div>
                 <div class="contact__item-label" data-i18n="contact.phone">Telefon</div>
                 <div class="contact__item-value"><a href="tel:+420702542677" id="contactPhone">+420 702 542 677</a></div>
               </div>
             </div>
             <div class="contact__item">
-              <div class="contact__icon">✉️</div>
+              <div class="contact__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
               <div>
                 <div class="contact__item-label" data-i18n="contact.email">E-mail</div>
                 <div class="contact__item-value"><a href="mailto:filip.dusil.office@gmail.com" id="contactEmail">filip.dusil.office@gmail.com</a></div>
@@ -169,6 +248,22 @@
     <p class="footer__copy" id="footerCopy"></p>
   </footer>
 
+  <!-- ========== MOBILE CONTACT BAR ========== -->
+  <nav class="mobile-cta" id="mobileCta" aria-label="Rychlý kontakt">
+    <a href="tel:+420702542677" data-contact="phone" class="mobile-cta__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-i18n="cta.call">Zavolat</span>
+    </a>
+    <a href="mailto:filip.dusil.office@gmail.com" data-contact="email" class="mobile-cta__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      <span data-i18n="cta.writeShort">Napsat</span>
+    </a>
+    <a href="#contact" class="mobile-cta__item mobile-cta__item--primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span data-i18n="cta.bookShort">Domluvit schůzku</span>
+    </a>
+  </nav>
+
   <!-- ========== BACK TO TOP ========== -->
   <button class="back-to-top" id="backToTop" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
 
@@ -176,10 +271,14 @@
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal" id="modal">
       <button class="modal__close" id="modalClose" aria-label="Zavřít">✕</button>
+      <div class="modal__media" id="modalMedia"></div>
+      <p class="modal__eyebrow" id="modalEyebrow"></p>
       <h3 class="modal__title" id="modalTitle"></h3>
+      <div class="modal__highlight" id="modalHighlight"></div>
       <div class="modal__meta" id="modalMeta"></div>
       <div class="modal__detail" id="modalDetail"></div>
       <div class="modal__tags" id="modalTags"></div>
+      <div class="modal__links" id="modalLinks"></div>
     </div>
   </div>
 

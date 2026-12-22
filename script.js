@@ -392,6 +392,7 @@
           <div class="timeline__title">${item.title[currentLang]}</div>
           <div class="timeline__company">${company} · ${item.type[currentLang]}</div>
           <div class="timeline__meta">${item.location[currentLang]}</div>
+          ${item.photo ? `<figure class="timeline__photo"><img src="${item.photo}" alt="${tr(item.photoCaption) || item.company}" loading="lazy"><figcaption>${tr(item.photoCaption) || ""}</figcaption></figure>` : ""}
           <div class="timeline__desc">${item.description[currentLang]}</div>
           <button class="timeline__toggle" data-more="${moreLabel}" data-less="${lessLabel}">${moreLabel}</button>
         </div>`;
@@ -639,6 +640,7 @@
             <img src="${projectImage(project)}" alt="" loading="lazy" onerror="this.remove()">
             <span class="project-card__status project-card__status--${statusClass}"><span class="project-card__status-dot"></span>${statusLabel}</span>
             ${highlight ? `<span class="project-card__highlight">${highlight}</span>` : ""}
+            ${project.video ? `<span class="project-card__video-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>${labels.videoBadge}</span>` : ""}
           </div>
           <div class="project-card__body">
             <div class="project-card__meta">
@@ -722,6 +724,14 @@
         .join("");
     } else {
       modalDetail.textContent = project.detail[currentLang];
+    }
+
+    // Client video testimonial, shown at the end of the case study
+    if (project.video) {
+      modalDetail.insertAdjacentHTML(
+        "beforeend",
+        `<div class="modal__section modal__video-wrap"><h4 class="modal__section-title">${labels.videoReference}</h4><video class="modal__video" src="${project.video}#t=0.4" controls playsinline preload="metadata"></video></div>`
+      );
     }
 
     const statusLabel = tr(project.status) || (project.isActive ? labels.activeClient : labels.inactiveClient);
@@ -847,6 +857,42 @@
   }
 
   // ============================================================
+  // BEHIND THE SCENES – text plus a photo grid (work trips on top)
+  // ============================================================
+  function renderLife() {
+    const wrap = $("#lifeStory");
+    if (!wrap || !Array.isArray(DATA.life)) return;
+    wrap.innerHTML = DATA.life
+      .map(
+        (bl, i) => `
+      <article class="story reveal${i % 2 ? " story--flip" : ""}">
+        <div class="story__copy">
+          <span class="story__num">0${i + 1}</span>
+          <h3 class="story__title">${tr(bl.title)}</h3>
+          <p class="story__text">${tr(bl.text)}</p>
+          ${(bl.quotes || [])
+            .map(
+              (qt) => `<blockquote class="story__quote">
+            <p>„${tr(qt.text)}“</p>
+            <footer><strong>${tr(qt.author)}</strong> · ${tr(qt.role)}</footer>
+          </blockquote>`
+            )
+            .join("")}
+        </div>
+        <div class="story__photos story__photos--${bl.photos.length}">
+          ${bl.photos
+            .map(
+              (p) => `<figure class="story__photo"><img src="${p.src}" alt="${tr(p.caption)}" loading="lazy"><figcaption>${tr(p.caption)}</figcaption></figure>`
+            )
+            .join("")}
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+
+  // ============================================================
   // TESTIMONIALS – the section stays hidden until data.js has quotes
   // ============================================================
   function renderTestimonials() {
@@ -861,9 +907,11 @@
     grid.innerHTML = list
       .map(
         (t) => `
-      <figure class="testimonial reveal">
-        <svg class="testimonial__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8C5.6 8 3 11.4 3 16v8h9v-9H7c0-3 1.3-4.7 4-5zm16 0c-4.4 0-7 3.4-7 8v8h9v-9h-5c0-3 1.3-4.7 4-5z" fill="currentColor"/></svg>
-        <blockquote class="testimonial__quote">${tr(t.quote)}</blockquote>
+      <figure class="testimonial reveal${t.video ? " testimonial--video" : ""}">
+        ${t.video
+          ? `<video class="testimonial__video" src="${t.video}#t=0.4" controls playsinline preload="metadata"></video>`
+          : `<svg class="testimonial__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8C5.6 8 3 11.4 3 16v8h9v-9H7c0-3 1.3-4.7 4-5zm16 0c-4.4 0-7 3.4-7 8v8h9v-9h-5c0-3 1.3-4.7 4-5z" fill="currentColor"/></svg>`}
+        ${t.quote ? `<blockquote class="testimonial__quote">${tr(t.quote)}</blockquote>` : ""}
         <figcaption class="testimonial__author">
           ${t.photo ? `<img class="testimonial__photo" src="${t.photo}" alt="" loading="lazy">` : `<span class="testimonial__photo testimonial__photo--initials">${initials(t.name)}</span>`}
           <span>
@@ -928,6 +976,7 @@
     renderContact();
     renderClients();
     renderTestimonials();
+    renderLife();
 
     // Re-render dynamic content
     renderHeroStats();

@@ -532,9 +532,9 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Zoom in on the person, who stands in the right part of the photo */
-  transform: scale(1.6);
-  transform-origin: 84% 50%;
+  /* Zoom in a little on the person, who stands left of centre */
+  transform: scale(1.75);
+  transform-origin: 36% 30%;
 }
 
 .hero__photo::after {
@@ -762,6 +762,167 @@ button {
   gap: var(--space-sm);
 }
 
+/* --- Photo inside a timeline item (e.g. the Cosmoframe team) --- */
+.timeline__photo {
+  position: relative;
+  margin: var(--space-md) 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  max-width: 26rem;
+}
+
+.timeline__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timeline__photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 0.9rem 0.7rem;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.8), transparent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* --- Behind the scenes: alternating story rows --- */
+.life__story {
+  display: grid;
+  gap: var(--space-3xl, 5rem);
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.story--flip .story__copy {
+  order: 2;
+}
+
+.story__num {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.story__title {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+.story__text {
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.story__photos {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.story__photos--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.story__photo {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--color-bg-card);
+}
+
+/* One or two photos: show them whole, in their own landscape ratio */
+.story__photos--1 .story__photo,
+.story__photos--2 .story__photo {
+  aspect-ratio: auto;
+}
+
+.story__photos--1 .story__photo img,
+.story__photos--2 .story__photo img {
+  height: auto;
+  display: block;
+}
+
+/* Two photos sit stacked and slightly offset, so neither is cut off */
+.story__photos--2 {
+  grid-template-columns: 1fr;
+}
+
+.story__photos--2 .story__photo:nth-child(1) {
+  width: 82%;
+}
+
+.story__photos--2 .story__photo:nth-child(2) {
+  width: 82%;
+  margin-left: auto;
+  margin-top: -14%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border: 3px solid var(--color-bg, #000);
+}
+
+.story__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+
+.story__photo:hover img {
+  transform: scale(1.05);
+}
+
+.story__photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 0.8rem 0.7rem;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.8), transparent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 48rem) {
+  .life__story {
+    gap: var(--space-2xl);
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .story--flip .story__copy {
+    order: 0;
+  }
+
+  .story__photos--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .story__photos--3 .story__photo:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+}
+
 /* --- Testimonials --- */
 .testimonials[hidden] {
   display: none;
@@ -832,6 +993,26 @@ button {
   color: var(--color-text-secondary);
 }
 
+/* Video testimonial: vertical phone video, kept narrow so it never dominates */
+.testimonials__grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 22rem);
+  justify-content: center;
+}
+
+.testimonial--video {
+  padding: var(--space-md);
+  gap: var(--space-md);
+}
+
+.testimonial__video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: #000;
+  display: block;
+}
+
 /* --- Mobile contact bar (shown only on phones, see media query) --- */
 .mobile-cta {
   display: none;
@@ -881,8 +1062,8 @@ button {
   }
 
   .hero__photo img {
-    transform: scale(1.7);
-    transform-origin: 84% 46%;
+    transform: scale(1.9);
+    transform-origin: 36% 18%;
   }
 
   .hero__float {
@@ -890,8 +1071,8 @@ button {
     padding: 0.5rem 0.7rem;
   }
 
-  .hero__float--1 { top: auto; bottom: 10%; left: -14%; }
-  .hero__float--2 { top: 8%; bottom: auto; right: -14%; }
+  .hero__float--1 { top: auto; bottom: 30%; left: -14%; }
+  .hero__float--2 { top: auto; bottom: 6%; right: -14%; }
   .hero__float--3 { display: none; }
 
   .hero__copy {
@@ -2627,4 +2808,67 @@ button {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Overlapping pair: the first photo's caption sits on top so the second photo never hides it */
+.story__photos--2 .story__photo:nth-child(1) figcaption {
+  top: 0;
+  bottom: auto;
+  padding: 0.7rem 0.8rem 2rem;
+  background: linear-gradient(to bottom, rgba(2, 6, 23, 0.8), transparent);
+}
+
+/* Quotes inside a story block (e.g. feedback on a talk) */
+.story__quote {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-card);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.story__quote p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--color-text);
+}
+
+.story__quote footer {
+  margin-top: var(--space-sm);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+/* Video testimonial inside a case study */
+.modal__video {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: #000;
+}
+
+/* Small "video testimonial" badge on a project card */
+.project-card__video-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.project-card__video-badge svg {
+  width: 0.8rem;
+  height: 0.8rem;
 }

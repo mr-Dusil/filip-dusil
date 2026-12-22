@@ -5,7 +5,7 @@
 const DATA = {
   // --- Personal Info ---
   name: "Filip Dusil",
-  photo: "images/filip-dusil.jpg", // portrét do sekce "Kdo jsem" (9:16)
+  photo: "images/filip-dusil.jpg", // hlavní fotka v úvodu (3:4)
   subtitle: {
     cs: "CSO & Co-founder Cosmoframe · Business development & marketingové strategie",
     en: "CSO & Co-founder at Cosmoframe · Business development & marketing strategy",
@@ -59,15 +59,58 @@ const DATA = {
   about: {
     cs: `Ahoj, jsem Filip. Baví mě propojovat obchod, marketing a technologie s lidmi. Za sebou mám 7 let v IT a přes 4 roky v B2B obchodu a tvorbě marketingových strategií.
 
-Typická moje práce: rozvíjím business development v Česku i v zahraničí a firmám samostatně, od A do Z, vydělávám peníze. Díky technické praxi si navíc umím postavit i nástroje, které obchodu pomáhají. Pro obchodníky jsem například sám vyvinul hlasové CRM: po schůzce stačí nadiktovat poznámku a systém z ní vytvoří záznam u klienta i další follow-up, takže žádná domluva nezapadne.
-
-Mimo práci mě nejspíš najdete běhat po horách nebo na nějakém dobrodružství v přírodě.`,
+Typická moje práce: rozvíjím business development v Česku i v zahraničí a firmám samostatně, od A do Z, vydělávám peníze. Díky technické praxi si navíc umím postavit i nástroje, které obchodu pomáhají. Pro obchodníky jsem například sám vyvinul hlasové CRM: po schůzce stačí nadiktovat poznámku a systém z ní vytvoří záznam u klienta i další follow-up, takže žádná domluva nezapadne.`,
     en: `Hi, I am Filip. I love connecting sales, marketing and technology with people. I have 7 years in IT and more than 4 years in B2B sales and marketing strategy.
 
-What I typically do: I drive business development in Czechia and abroad and, on my own from A to Z, make money for companies. Thanks to my technical background I can also build the tools that help sales. For example, I built a voice-first CRM for salespeople myself: after a meeting you just dictate a note and the system turns it into a client record and the next follow-up, so no agreement slips through the cracks.
-
-Outside work you will most likely find me running in the mountains or out on an adventure in nature.`,
+What I typically do: I drive business development in Czechia and abroad and, on my own from A to Z, make money for companies. Thanks to my technical background I can also build the tools that help sales. For example, I built a voice-first CRM for salespeople myself: after a meeting you just dictate a note and the system turns it into a client record and the next follow-up, so no agreement slips through the cracks.`,
   },
+
+  // --- Za kulisami: postupné bloky pod sebou (text + fotky jako důkaz) ---
+  life: [
+    {
+      title: { cs: "Obchod dělám osobně", en: "I do business in person" },
+      text: { cs: "Za klienty rád jezdím, v Česku i v zahraničí. Osobní setkání buduje důvěru, kterou e-mail nenahradí. Tak vznikla i spolupráce se Spiderem, i když naše komunikace začala skrze e-mail.", en: "I like to visit clients, in Czechia and abroad. Meeting in person builds trust that no e-mail can replace. That is how the partnership with Spider grew, even though our first contact was by e-mail." },
+      photos: [
+          { src: "images/work-spider.jpg", caption: { cs: "Za klientem: Spider", en: "Visiting a client: Spider" } },
+          { src: "images/work-client.jpg", caption: { cs: "Mezi jednáními u klienta", en: "Between client meetings" } },
+      ],
+    },
+    {
+      title: { cs: "Předávám, co umím", en: "Passing on what I know" },
+      text: { cs: "Vzdělávám a školím lidi ve svém okolí a chodím přednášet do škol. Ukazuji na skutečných příbězích, jak funguje obchod a marketing v praxi. Naposledy v listopadu 2026 na SPŠ Třebíč, kde jsem sám studoval. Za naši firmu Cosmoframe jsme tam měli dvě přednášky „Jak propojit techniku s byznysem – weby, značka, reklama“ pro třetí ročník oboru IT. První jsme vedli společně s kolegy, druhou pro další třídu IT stejného ročníku jsem už vedl sám.", en: "I train and mentor people around me and give talks at schools, using real stories to show how sales and marketing work in practice. Most recently in November 2026 at SPŠ Třebíč, the school I studied at, where we gave two talks for Cosmoframe on connecting technology with business (websites, brand, advertising) for third-year IT students. We gave the first one together with colleagues, and I led the second one, for another IT class of the same year, on my own." },
+      // Reference k bloku (skutečné citace, zkrácené beze změny smyslu)
+      quotes: [
+        {
+          text: { cs: "Své vystoupení připravil na velmi profesionální úrovni. Dokázal srozumitelně, poutavě a na konkrétních příkladech předat své zkušenosti z praxe. Studenty zaujal natolik, že diskuse a individuální dotazy pokračovaly i po skončení oficiální části přednášky.", en: "He prepared his talk at a very professional level. He passed on his practical experience clearly, engagingly and with concrete examples. The students were so interested that the discussion and individual questions went on even after the official part of the talk had ended." },
+          author: "Ing. Radka Matějková",
+          role: { cs: "kariérová koordinátorka a učitelka, SPŠ Třebíč", en: "Career coordinator and teacher, SPŠ Třebíč" },
+        },
+        {
+          text: { cs: "To, co jsem se dozvěděl, je skvělý a hrozně cenný.", en: "What I learned was great and really valuable." },
+          author: { cs: "Student 3. ročníku IT", en: "3rd-year IT student" },
+          role: { cs: "SPŠ Třebíč", en: "SPŠ Třebíč" },
+        },
+        {
+          text: { cs: "Kámo, top! A to jako fakt. I spolužáci říkali.", en: "Mate, top! Seriously. My classmates said so too." },
+          author: { cs: "Student 3. ročníku IT", en: "3rd-year IT student" },
+          role: { cs: "SPŠ Třebíč", en: "SPŠ Třebíč" },
+        },
+      ],
+      photos: [
+          { src: "images/work-lecture.jpg", caption: { cs: "Přednáška ve škole", en: "Talk at a school" } },
+          { src: "images/work-class.jpg", caption: { cs: "Se studenty po přednášce", en: "With students after the talk" } },
+      ],
+    },
+    {
+      title: { cs: "Co mě baví mimo práci", en: "What I enjoy outside work" },
+      text: { cs: "Hory, cestování a sport. Pět let jsem trénoval thajský box a dodnes mě oslovuje filozofie japonských bojových umění: úcta k soupeři, disciplína a pokora.", en: "Mountains, travel and sport. I trained Thai boxing for five years, and the philosophy of Japanese martial arts still speaks to me: respect for your opponent, discipline and humility." },
+      photos: [
+          { src: "images/life-mountains.jpg", caption: { cs: "Na ferratě", en: "On a via ferrata" } },
+          { src: "images/life-london.jpg", caption: { cs: "Na cestách: Londýn", en: "Travelling: London" } },
+          { src: "images/life-hike.jpg", caption: { cs: "Na túře v Alpách", en: "Hiking in the Alps" } },
+      ],
+    },
+  ],
 
   // --- Focus Areas (cards in "About Me" section) ---
   // --- 3 pillars of a successful business (section "Jak pomáhám") ---
@@ -254,6 +297,8 @@ Outside work you will most likely find me running in the mountains or out on an 
       },
       company: "Cosmoframe",
       companyUrl: "https://www.cosmoframe.com",
+      photo: "images/cosmoframe-team.jpg", // fotka u pozice (nepovinné)
+      photoCaption: { cs: "Tým Cosmoframe", en: "The Cosmoframe team" },
       type: { cs: "Na plný úvazek", en: "Full-time" },
       start: "2025-08", end: null,
       location: { cs: "Brno · Hybridně", en: "Brno · Hybrid" },
@@ -510,6 +555,8 @@ Outside work you will most likely find me running in the mountains or out on an 
       isActive: true,
       hasWeb: true,
       webUrl: "https://www.house4lifereality.cz/",
+      // Video reference klienta: zobrazí se v detailu projektu a štítek na kartě
+      video: "videos/house-4-life-reference.mp4",
       ogImage: "",
       tags: {
         cs: ["Obchod", "Marketing", "UX/UI"],
@@ -1095,6 +1142,7 @@ Outside work you will most likely find me running in the mountains or out on an 
   //   photo: "images/reference-jmeno.jpg",
   //   project: "Spider", // název projektu z portfolia (nepovinné)
   // },
+  // Reference klientů. Textová: quote + name + role. Video: video + name + role (quote je nepovinná).
   testimonials: [],
 
   // --- UI Labels ---
@@ -1155,6 +1203,8 @@ Outside work you will most likely find me running in the mountains or out on an 
         delivered: "Realizace",
         status: "Status",
         visitWeb: "Navštívit web",
+        videoReference: "Video reference klienta",
+        videoBadge: "Video reference",
         showDetails: "Zobrazit case study",
         close: "Zavřít",
         myRole: "Moje role",
@@ -1171,6 +1221,11 @@ Outside work you will most likely find me running in the mountains or out on an 
           product: "Web a produkt",
           brand: "Brand a obsah",
         },
+      },
+      life: {
+        sectionTitle: "ZA",
+        sectionTitleSpan: "KULISAMI",
+        sectionBg: "Life",
       },
       testimonials: {
         sectionTitle: "CO ŘÍKAJÍ",
@@ -1246,6 +1301,8 @@ Outside work you will most likely find me running in the mountains or out on an 
         delivered: "Delivered",
         status: "Status",
         visitWeb: "Visit Website",
+        videoReference: "Client video testimonial",
+        videoBadge: "Video testimonial",
         showDetails: "View case study",
         close: "Close",
         myRole: "My role",
@@ -1262,6 +1319,11 @@ Outside work you will most likely find me running in the mountains or out on an 
           product: "Web & product",
           brand: "Brand & content",
         },
+      },
+      life: {
+        sectionTitle: "BEHIND THE",
+        sectionTitleSpan: "SCENES",
+        sectionBg: "Life",
       },
       testimonials: {
         sectionTitle: "WHAT CLIENTS",

@@ -740,7 +740,7 @@ What I typically do: I drive business development in Czechia and abroad and, on 
       client: { cs: "Čištění střech a fasád", en: "Roof and facade cleaning" },
       highlight: { cs: "24+ poptávek za 13 750 Kč v reklamě", en: "24+ leads from CZK 13,750 in ad spend" },
       role: { cs: "Získání klienta, marketingová strategie a placená reklama", en: "Client acquisition, marketing strategy and paid ads" },
-      category: ["bizdev", "marketing"],
+      category: ["bizdev", "marketing", "brand"],
       cosmoframe: "hydrocore",
       initials: "HC",
       year: 2026,
@@ -768,7 +768,11 @@ What I typically do: I drive business development in Czechia and abroad and, on 
           },
           {
             heading: "Výsledek",
-            body: "Za 13 750 Kč v reklamě přišlo přes 24 ověřených poptávek v odhadované hodnotě kolem 750 000 Kč (při průměrné zakázce zhruba 30 000 Kč). První organické video mělo přes 15 000 zhlédnutí.",
+            body: "Za 13 750 Kč v reklamě přišlo přes 24 ověřených poptávek v odhadované hodnotě kolem 750 000 Kč (při průměrné zakázce zhruba 30 000 Kč). Jedno organické video mělo přes 15 000 zhlédnutí.",
+          },
+          {
+            heading: "Ověření, že výsledky umíme zopakovat",
+            body: "Hydrocore podniká ve stejném oboru jako AquaCare. Ověřili jsme si tím, že nemáme jen jednorázově dobré výsledky: náš postup dokážeme přenést do další firmy a zopakovat ho. Pro klienty je to důležitý důkaz, že poptávky i dosah obsahu nejsou náhoda, ale výsledek systému, který funguje opakovaně.",
           },
         ],
         en: [
@@ -786,7 +790,11 @@ What I typically do: I drive business development in Czechia and abroad and, on 
           },
           {
             heading: "Result",
-            body: "CZK 13,750 in ad spend brought more than 24 verified enquiries, worth an estimated CZK 750,000 (at an average job of about CZK 30,000). The first organic video passed 15,000 views.",
+            body: "CZK 13,750 in ad spend brought more than 24 verified enquiries, worth an estimated CZK 750,000 (at an average job of about CZK 30,000). One organic video passed 15,000 views.",
+          },
+          {
+            heading: "Proof that our results can be repeated",
+            body: "Hydrocore works in the same field as AquaCare. It proved to us that our results are not a one-off: we can transfer our approach to another company and repeat it. For clients, this is important proof that the enquiries and the reach of the content are not luck, but the result of a system that works again and again.",
           },
         ],
       },

@@ -17,7 +17,7 @@ const DATA = {
   // --- Hero Stats (replaces the earnings counter) ---
   heroStats: [
     {
-      value: 7,
+      value: 6,
       suffix: "+",
       label: {
         cs: "let v IT",
@@ -25,11 +25,11 @@ const DATA = {
       },
     },
     {
-      value: 4, // desetinná čísla fungují, např. 3.5 → "3,5" / "3.5"
+      value: 2, // desetinná čísla fungují, např. 3.5 → "3,5" / "3.5"
       suffix: "+",
       label: {
-        cs: "roky se aktivně věnuji B2B obchodu a tvorbě marketingových strategií",
-        en: "years of active B2B sales and marketing strategy",
+        cs: "roky se věnuji B2B obchodu a strategickému marketingu",
+        en: "years in B2B sales and strategic marketing",
       },
     },
     {
@@ -57,10 +57,10 @@ const DATA = {
 
   // --- About Me ---
   about: {
-    cs: `Ahoj, jsem Filip. Baví mě propojovat obchod, marketing a technologie s lidmi. Za sebou mám 7 let v IT a přes 4 roky v B2B obchodu a tvorbě marketingových strategií.
+    cs: `Ahoj, jsem Filip. Baví mě propojovat obchod, marketing a technologie s lidmi. Za sebou mám přes 6 let v IT a přes 2 roky se věnuji B2B obchodu a strategickému marketingu.
 
 Typická moje práce: rozvíjím business development v Česku i v zahraničí a firmám samostatně, od A do Z, vydělávám peníze. Díky technické praxi si navíc umím postavit i nástroje, které obchodu pomáhají. Pro obchodníky jsem například sám vyvinul hlasové CRM: po schůzce stačí nadiktovat poznámku a systém z ní vytvoří záznam u klienta i další follow-up, takže žádná domluva nezapadne.`,
-    en: `Hi, I am Filip. I love connecting sales, marketing and technology with people. I have 7 years in IT and more than 4 years in B2B sales and marketing strategy.
+    en: `Hi, I am Filip. I love connecting sales, marketing and technology with people. I have more than 6 years in IT and more than 2 years in B2B sales and strategic marketing.
 
 What I typically do: I drive business development in Czechia and abroad and, on my own from A to Z, make money for companies. Thanks to my technical background I can also build the tools that help sales. For example, I built a voice-first CRM for salespeople myself: after a meeting you just dictate a note and the system turns it into a client record and the next follow-up, so no agreement slips through the cracks.`,
   },
@@ -190,7 +190,7 @@ What I typically do: I drive business development in Czechia and abroad and, on 
         icon: "code",
         title: "Rozumím technologiím za tím",
         description:
-          "7 let v IT mi dává výhodu, kterou běžný obchodník nemá. Rozumím tomu, jak fungují weby, e-shopy, automatizace i AI. Pro obchodníky jsem sám vyvinul hlasové CRM. Díky praxi mám přesah i do výroby: nejčastěji pracuji s výrobními firmami a nejsou mi cizí strojírenství, průmysl 4.0, IoT ani elektro.",
+          "Více než 6 let v IT mi dává výhodu, kterou běžný obchodník nemá. Rozumím tomu, jak fungují weby, e-shopy, automatizace i AI. Pro obchodníky jsem sám vyvinul hlasové CRM. Díky praxi mám přesah i do výroby: nejčastěji pracuji s výrobními firmami a nejsou mi cizí strojírenství, průmysl 4.0, IoT ani elektro.",
       },
     ],
     en: [
@@ -216,7 +216,7 @@ What I typically do: I drive business development in Czechia and abroad and, on 
         icon: "code",
         title: "I understand the tech behind it",
         description:
-          "7 years in IT give me an edge most salespeople do not have. I understand how websites, e-shops, automation and AI work. I built a voice-first CRM for salespeople myself. My experience also reaches into manufacturing: I work most often with manufacturers, and engineering, Industry 4.0, IoT and electrical work are familiar ground.",
+          "More than 6 years in IT give me an edge most salespeople do not have. I understand how websites, e-shops, automation and AI work. I built a voice-first CRM for salespeople myself. My experience also reaches into manufacturing: I work most often with manufacturers, and engineering, Industry 4.0, IoT and electrical work are familiar ground.",
       },
     ],
   },

@@ -984,6 +984,14 @@
     renderTimeline();
     renderPillars();
     renderPortfolio();
+    renderBlogLatest();
+  }
+
+  // Three newest articles; the whole section disappears when there are none
+  function renderBlogLatest() {
+    const posts = BlogKit.sorted().slice(0, 3);
+    $("#blog").hidden = $("#navBlog").hidden = !posts.length;
+    $("#blogLatest").innerHTML = posts.map((p) => BlogKit.card(p, currentLang)).join("");
   }
 
   function getNestedValue(obj, path) {
@@ -1064,7 +1072,7 @@
   scrollObserver.observe($("#hero"));
 
   // Active nav link
-  const sections = ["hero", "about", "experience", "pillars", "portfolio", "contact"];
+  const sections = ["hero", "about", "experience", "pillars", "portfolio", "blog", "contact"];
   const sectionEls = sections.map((id) => document.getElementById(id));
 
   const activeLinkObserver = new IntersectionObserver(
